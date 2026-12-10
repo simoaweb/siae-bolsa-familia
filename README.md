@@ -71,19 +71,5 @@ O lançamento automático da frequência no Sistema Presença, com o favorito
   transferência e salva no Presença o que bate com o lote. Na dúvida, ele
   para e diz o motivo. **Esc** para tudo.
 
-## Publicar no GitHub Pages
-
-Esta pasta já está pronta: `index.html` é a página inteira, num arquivo só.
-
-1. Crie um repositório e envie os arquivos desta pasta (`index.html`,
-   `README.md` e `.nojekyll`).
-2. No repositório: **Settings → Pages → Build and deployment → Deploy from a
-   branch**. Escolha a branch principal e a pasta `/ (root)`. Salve.
-3. Em alguns minutos, o endereço aparece na mesma tela.
-
-Para atualizar, troque o `index.html` pelo novo.
-
----
-
-♜ SIAE · Sistema Integrado de Apoio Escolar. A escola em dia.
+SIAE · Sistema Integrado de Apoio Escolar. A escola em dia.
 Desenvolvido por Ytalo Simôa ([@simoaweb](https://instagram.com/simoaweb)).
