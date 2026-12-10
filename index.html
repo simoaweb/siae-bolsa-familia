@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BOLSA-FAMILIA.html: página montada por fonte\montar.js em 10/12/2026 às 11:45.
+<!-- BOLSA-FAMILIA.html: página montada por fonte\montar.js em 10/12/2026 às 13:57.
      Não edite este arquivo. Edite os arquivos de fonte\ e rode de novo: node fonte\montar.js -->
 <html lang="pt-BR">
 <head>
@@ -216,9 +216,9 @@ details.secao > .corpo { padding: 0 16px 14px; }
 .soltar:focus-within { outline: 3px solid var(--foco); outline-offset: 2px; }
 .soltar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .lista-conf { list-style: none; margin: 0; padding: 0; }
-.lista-conf li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 4px 10px;
+.lista-conf > li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 4px 10px;
   padding: 11px 4px; border-top: 1px solid var(--linha); align-items: start; }
-.lista-conf li:first-child { border-top: 0; }
+.lista-conf > li:first-child { border-top: 0; }
 .marca-conf { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
   font-weight: 700; font-size: 14px; }
 .marca-conf.ok { background: var(--bom-bg); color: var(--bom-tx); }
@@ -229,6 +229,64 @@ details.secao > .corpo { padding: 0 16px 14px; }
   vertical-align: 1px; }
 .lista-conf .arq { font-size: 13px; }
 .lista-conf .onde { font-size: 12.5px; color: var(--suave); }
+
+/* Guia "Como baixar": o sistema, o caminho no menu e os passos.
+   Os pedaços de tela (.tela-sis) imitam o sistema. Ficam sempre claros,
+   como o sistema, também no tema escuro. */
+.mapa-sis { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px;
+  color: var(--suave); margin: 0 0 6px; }
+.sistema { display: inline-block; font: 700 11px var(--ui); letter-spacing: .02em; padding: 2px 8px;
+  border-radius: 5px; color: #fff; white-space: nowrap; }
+.sistema.sigeduc { background: #2F6B3A; }
+.sistema.presenca { background: #0D5BA8; }
+.guia-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 12.5px; }
+.caminho { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.caminho .menu { background: var(--papel-2); border: 1px solid var(--linha); border-radius: 5px;
+  padding: 1px 7px; font-weight: 600; color: var(--tinta); }
+.caminho .sep { color: var(--suave); }
+details.guia { margin-top: 8px; }
+details.guia > summary { display: inline-flex; gap: 6px; align-items: center; list-style: none;
+  font: 600 12.5px var(--ui); color: var(--tinta); padding: 4px 12px; border: 1px solid var(--linha);
+  border-radius: 999px; background: var(--papel); min-height: 30px; }
+details.guia > summary::-webkit-details-marker { display: none; }
+details.guia > summary::after { content: '▾'; color: var(--suave); }
+details.guia[open] > summary { background: var(--realce); border-color: var(--azul-claro); }
+details.guia[open] > summary::after { content: '▴'; }
+.guia-corpo { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 10px;
+  background: var(--papel-2); }
+.passos { list-style: none; counter-reset: passo; margin: 0; padding: 0; display: grid; gap: 12px; }
+.passos > li { counter-increment: passo; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px;
+  align-items: start; }
+.passos > li::before { content: counter(passo); width: 24px; height: 24px; border-radius: 50%;
+  background: var(--azul); color: var(--papel); display: grid; place-items: center; font: 700 12px var(--ui); }
+.passos .t { font-size: 13px; line-height: 1.5; padding-top: 2px; }
+.passos .ui { margin-top: 6px; }
+.tela-sis { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; color: #333;
+  border: 1px solid #d5dbe3; border-radius: 8px; padding: 8px 12px; box-shadow: var(--sombra-1);
+  font: 400 12.5px Roboto, var(--ui); }
+.tela-sis .rot { display: inline; color: #6b7280; font: 400 11.5px Roboto, var(--ui); line-height: 1.25;
+  letter-spacing: normal; text-transform: none; margin: 0; }
+.tela-sis .col { display: inline-flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.tela-sis .seta { color: #6b7280; font-size: 15px; }
+.bt-sis { display: inline-flex; align-items: center; gap: 6px; background: #0D5BA8; color: #fff; border-radius: 4px;
+  padding: 5px 12px; font: 600 12px var(--ui); white-space: nowrap; }
+.bt-sis.cinza { background: #eef0f3; color: #222; border: 1px solid #c3c9d2; font-weight: 500; }
+.bt-sis.nao { text-decoration: line-through; opacity: .6; }
+.caixa-sis { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #6b7280; border-radius: 2px;
+  background: #fff; vertical-align: -2px; margin-right: 6px; }
+.lista-sis { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #c3c9d2; border-radius: 4px;
+  padding: 3px 8px; background: #fff; }
+.icone-sis { width: 22px; height: 22px; flex: none; vertical-align: middle; }
+/* O alvo do clique: um anel laranja em volta, como um dedo apontando. */
+.alvo { outline: 2.5px solid #E8890C; outline-offset: 3px; border-radius: 5px; }
+.dica-alvo { font: 600 11px var(--ui); color: #B4610A; }
+.cuidado { background: var(--externo-bg); color: var(--externo-tx); border-radius: 8px; padding: 8px 10px;
+  font-size: 12.5px; margin-top: 12px; }
+.cuidado ul { margin: 2px 0 0; padding-left: 18px; }
+.recebe { margin-top: 12px; font-size: 12.5px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.arquivo-sis { display: inline-flex; align-items: center; gap: 6px; background: var(--papel); border: 1px solid var(--linha);
+  border-radius: 6px; padding: 3px 8px; font: 500 12px var(--mono); color: var(--tinta); }
+.arquivo-sis.texto { font: 500 12.5px var(--ui); }
 
 /* ======================================================================
    5. VISÃO GERAL: placar, calendário, gráficos
@@ -410,7 +468,8 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
   body { background: #fff; color: #000; font-size: 11pt; }
   .app { display: block; }
   .topo, .trilho, .faixa-demo, .pular, .ferramentas, .botoes, .bt, .chip, .chips, .soltar,
-  .sugestoes, .nao-imprimir, .linkbt.ver-fam, .busca-fam, .assinatura { display: none !important; }
+  .sugestoes, .nao-imprimir, .linkbt.ver-fam, .busca-fam, .assinatura,
+  details.guia, .mapa-sis { display: none !important; }
   .so-impressao { display: block; }
   main { padding: 0; }
   .tela { max-width: none; animation: none; }
@@ -1267,6 +1326,45 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
   }
 
   /**
+   * Um .zip comum (não planilha). O Sistema Presença entrega o relatório
+   * assim: um .zip com um .csv dentro. A página abre o .zip e lê o arquivo
+   * de dentro, e a pessoa não precisa extrair.
+   * Só um nível: um .zip dentro do .zip é recusado. Com mais de um arquivo
+   * dentro, a página não escolhe: recusa e diz quais são.
+   */
+  async function lerDeDentroDoZip(arq, nome, bytes, entradas) {
+    const lixo = /(^|\/)(__MACOSX\/|\.)/;
+    const dentro = Object.keys(entradas).filter(function (k) {
+      return !/\/$/.test(k) && !lixo.test(k) && /\.(csv|txt|xlsx)$/i.test(k);
+    });
+    if (arq && arq.deZip) {
+      return recusaDeArquivo(nome, 'zip', 'O arquivo "' + nome + '" é um .zip dentro de outro .zip. ' +
+        'Descompacte e solte aqui o arquivo que está dentro.');
+    }
+    if (!dentro.length) {
+      return recusaDeArquivo(nome, 'zip', 'O arquivo "' + nome + '" é um .zip sem planilha nem .csv dentro. ' +
+        'Confira se baixou o arquivo certo.');
+    }
+    if (dentro.length > 1) {
+      return recusaDeArquivo(nome, 'zip', 'O arquivo "' + nome + '" é um .zip com ' + dentro.length +
+        ' arquivos dentro (' + dentro.map(function (k) { return k.split('/').pop(); }).join(', ') +
+        '). Descompacte e solte aqui só os que a página usa.');
+    }
+    const nomeDentro = dentro[0].split('/').pop();
+    let conteudo;
+    try { conteudo = await extrairDoZip(bytes, entradas[dentro[0]]); }
+    catch (e) {
+      return recusaDeArquivo(nome, 'zip', 'Não consegui abrir o .zip "' + nome + '" (' + e.message + '). ' +
+        'Baixe de novo, ou descompacte e solte aqui o arquivo que está dentro.');
+    }
+    const lido = await lerArquivo({ nome: nomeDentro, bytes: conteudo, deZip: nome });
+    // O nome diz de onde veio o arquivo: a pessoa soltou um .zip.
+    lido.nome = nomeDentro + ' (do .zip)';
+    lido.deZip = nome;
+    return lido;
+  }
+
+  /**
    * Lê um arquivo solto na página.
    *
    * @param {Object} arq  {nome, bytes: Uint8Array}
@@ -1308,10 +1406,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
         return recusaDeArquivo(nome, 'protegido', 'O arquivo "' + nome + '" está protegido por senha. ' +
           COMO_SALVAR);
       }
-      if (!acharEntrada(entradas, '[Content_Types].xml')) {
-        return recusaDeArquivo(nome, 'zip', 'O arquivo "' + nome + '" é um .zip, e não uma planilha. ' +
-          'Descompacte e solte aqui a planilha que está dentro.');
-      }
+      if (!acharEntrada(entradas, '[Content_Types].xml')) return lerDeDentroDoZip(arq, nome, bytes, entradas);
       try {
         return { nome: nome, formato: 'xlsx', planilhas: await lerXlsx(bytes, entradas) };
       } catch (e) {
@@ -6193,26 +6288,133 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
   //  1. CONSTANTES DA TELA
   // ======================================================================
 
-  /** As bases que a página aceita, na ordem do uso. */
+  /**
+   * As bases que a página aceita, na ordem do uso. O "Como baixar" de cada
+   * uma fica em GUIAS, pelo mesmo id (`guia` aponta para outro id).
+   */
   const BASES = [
     { id: 'base', titulo: 'Base do SIGEDUC', papel: 'obrigatória', nivel: 'grave',
-      para: 'Quem está matriculado, NIS, família e endereço. Sem ela, nada funciona.',
-      onde: 'SIGEDUC: exportação "estudantes com dados" (.xlsx).' },
+      para: 'Quem está matriculado, NIS, família e endereço. Sem ela, nada funciona.' },
     { id: 'presenca', titulo: 'Relatório do Sistema Presença', papel: 'obrigatório para conferir', nivel: 'grave',
-      para: 'Quem recebe o benefício e a frequência do período. É a fonte oficial.',
-      onde: 'Sistema Presença: relatório de frequência do período (.csv ou .xlsx).' },
+      para: 'Quem recebe o benefício e a frequência do período. É a fonte oficial.' },
     { id: 'mes1', titulo: 'Frequência mensal · 1º mês', papel: 'para o lote', nivel: 'interno',
-      para: 'A frequência que você lança no Sistema Presença.',
-      onde: 'SIGEDUC → Diário de Classe → Frequência Mensal dos Estudantes. Um arquivo por mês. Deixe desmarcado "apenas Bolsa Família".' },
+      para: 'A frequência que você lança no Sistema Presença.' },
     { id: 'mes2', titulo: 'Frequência mensal · 2º mês', papel: 'para o lote', nivel: 'interno',
-      para: 'O outro mês do período.', onde: 'Igual ao 1º mês.' },
+      para: 'O outro mês do período.', guia: 'mes1',
+      nota: 'Mesmo passo a passo do 1º mês. Troque só o **Mês**.' },
     { id: 'justificativas', titulo: 'Justificativas de baixa frequência', papel: 'para o lote', nivel: 'interno',
-      para: 'O código do motivo de quem ficou abaixo do limite.',
-      onde: 'SIGEDUC → Relatórios de Pendências. Clique em Buscar, espere a lista e só então em Gerar Planilha.' },
+      para: 'O código do motivo de quem ficou abaixo do limite.' },
     { id: 'transferidos', titulo: 'Relatório de transferidos', papel: 'opcional', nivel: 'espera',
-      para: 'A data e o destino de quem saiu. Melhora a confiança de SAÍRAM DAQUI.',
-      onde: 'SIGEDUC: relatório de transferidos.' }
+      para: 'A data e o destino de quem saiu. Melhora a confiança de SAÍRAM DAQUI.' }
   ];
+
+  /**
+   * Como baixar cada arquivo: o sistema, o caminho no menu, os passos, os
+   * cuidados e o que a pessoa recebe. `ui` desenha um pedaço da tela do
+   * sistema, para a pessoa reconhecer onde clicar. `**texto**` sai em negrito.
+   * Origem dos caminhos: SIGEDUC, do robô do SIAE (decisão 160 e
+   * docs/PROJETO-ROBO-PRESENCA.md); Sistema Presença e transferidos, da
+   * secretaria (10/12/2026).
+   * As funções `ui` só rodam na hora de desenhar: elas usam h(), que vem depois.
+   */
+  const GUIAS = {
+    base: {
+      sistema: 'sigeduc', caminho: ['Estudantes', 'Consulta Avançada de Estudantes'],
+      passos: [
+        { t: 'No SIGEDUC, passe o mouse em **Estudantes** e clique em **Consulta Avançada de Estudantes**.' },
+        { t: 'Confira os filtros: o **ano letivo** e a **sua escola**.' },
+        { t: 'Clique em **Gerar Planilha com Dados Discente**. O "Gerar Planilha" sem "com Dados" não serve: ele não traz NIS nem família.',
+          ui: function () {
+            return telaSis(alvo(h('span', { class: 'bt-sis cinza', text: 'Gerar Planilha com Dados Discente' })),
+              h('span', { class: 'bt-sis cinza nao', text: 'Gerar Planilha' }));
+          } }
+      ],
+      cuidados: ['A planilha da **rede inteira** é recusada. O filtro tem de ser só a sua escola.'],
+      recebe: { icone: 'planilha', texto: 'uma planilha .xlsx' }
+    },
+    presenca: {
+      sistema: 'presenca', caminho: ['Relatório', 'Registro da Frequência'],
+      passos: [
+        { t: 'No Sistema Presença, abra **Relatório** › **Registro da Frequência** e clique em **Pesquisar**.' },
+        { t: 'Na lista que aparece, na coluna **Ação**, clique no **olho**.',
+          ui: function () {
+            return telaSis(colSis('Qtd. Alunos F60 + F75', h('span', { text: '12 + 340' })),
+              colSis('Ação', h('span', null, alvo(iconeSis('olho', 'o olho')), ' ', dicaAlvo())));
+          } },
+        { t: 'Role até o **fim da página** e clique em **Gerar CSV**.',
+          ui: function () { return telaSis(alvo(h('span', { class: 'bt-sis', text: 'Gerar CSV' })), dicaAlvo()); } },
+        { t: 'Abre outra página, com a lista de arquivos. O arquivo novo começa **em geração** (relógio amarelo). ' +
+             'Clique em **Atualizar** até o relógio virar **✓ verde**. Pode levar alguns minutos.',
+          ui: function () {
+            return telaSis(colSis('Status da Geração', h('span', null, iconeSis('relogio', 'em geração'),
+                h('span', { class: 'seta', text: ' → ' }), iconeSis('ok', 'pronto'))),
+              alvo(h('span', { class: 'bt-sis' }, iconeSis('atualizar', ''), 'Atualizar')));
+          } },
+        { t: 'Com o ✓ verde, clique no ícone de **baixar**, na coluna **Download Arquivo Customizado**.',
+          ui: function () {
+            return telaSis(colSis('Status da Geração', iconeSis('ok', 'pronto')),
+              colSis('Download Arquivo Customizado', h('span', null, alvo(iconeSis('baixar', 'baixar')), ' ', dicaAlvo())));
+          } },
+        { t: 'Vem um arquivo **.zip**. Solte o .zip aqui, do jeito que veio: a página abre o .zip sozinha. ' +
+             'Se preferir, extraia o .csv de dentro e solte o .csv.',
+          ui: function () { return h('span', { class: 'arquivo-sis' }, iconeSis('zip', ''), 'registro_frequencia_dd.mm.aaaa.zip'); } }
+      ],
+      cuidados: ['Baixe o relatório do **período que você vai conferir**. Relatórios de períodos anteriores do ano servem de histórico.'],
+      recebe: { icone: 'zip', texto: 'um .zip com o .csv dentro' }
+    },
+    mes1: {
+      sistema: 'sigeduc', caminho: ['Diário de Classe', 'Relatório de Frequência Mensal dos Estudantes'],
+      passos: [
+        { t: 'No SIGEDUC, abra **Diário de Classe** › **Relatório de Frequência Mensal dos Estudantes**.' },
+        { t: 'Escolha o **Ano Escolar** e o **Mês**.',
+          ui: function () { return telaSis(h('span', { class: 'rot', text: 'Mês:' }), h('span', { class: 'lista-sis' }, 'Agosto', h('span', { text: '▾' }))); } },
+        { t: 'Deixe **desmarcada** a caixa "Retornar apenas estudantes participantes do Bolsa Família". Assim vem a escola inteira.',
+          ui: function () { return telaSis(h('span', null, h('span', { class: 'caixa-sis' }), 'Retornar apenas estudantes participantes do Bolsa Família')); } },
+        { t: 'Clique em **Gerar Planilha** (não em "Gerar Relatório"). Aparece a janela "Aguarde…": espere o arquivo baixar.',
+          ui: function () {
+            return telaSis(alvo(h('span', { class: 'bt-sis cinza', text: 'Gerar Planilha' })),
+              h('span', { class: 'bt-sis cinza nao', text: 'Gerar Relatório' }));
+          } },
+        { t: 'Faça de novo com o **outro mês** do período. São 2 arquivos, um por mês.' }
+      ],
+      cuidados: ['Gere o arquivo **depois que o mês terminar**. O arquivo gerado no meio do mês é recusado: a frequência dele está incompleta.'],
+      recebe: { icone: 'planilha', texto: 'uma planilha .xlsx por mês' }
+    },
+    justificativas: {
+      sistema: 'sigeduc', caminho: ['Relatórios', 'Relatórios de Pendências', 'Relatório de Justificativas de Baixa Frequência'],
+      passos: [
+        { t: 'No SIGEDUC, abra **Relatórios** › **Relatórios de Pendências** › **Relatório de Justificativas de Baixa Frequência**. ' +
+             'O "Relatório de Estudantes com Baixa Frequência", no mesmo menu, não serve.' },
+        { t: 'Em **Período da Consulta**, ponha o bimestre inteiro: do 1º dia do 1º mês ao último dia do 2º mês.',
+          ui: function () {
+            return telaSis(h('span', { class: 'rot', text: 'Período da Consulta:' }), h('span', { class: 'lista-sis', text: '01/08/2026' }),
+              h('span', { class: 'rot', text: 'a' }), h('span', { class: 'lista-sis', text: '30/09/2026' }));
+          } },
+        { t: 'Deixe **desmarcada** a caixa "Retornar apenas … Bolsa Família".',
+          ui: function () { return telaSis(h('span', null, h('span', { class: 'caixa-sis' }), 'Retornar apenas … Bolsa Família')); } },
+        { t: 'Clique em **Buscar** e **espere a lista aparecer** na tela.',
+          ui: function () { return telaSis(alvo(h('span', { class: 'bt-sis cinza', text: 'Buscar' })), dicaAlvo('1º')); } },
+        { t: 'Só então clique em **Gerar Planilha**. Sem a lista na tela, a planilha vem vazia.',
+          ui: function () { return telaSis(alvo(h('span', { class: 'bt-sis cinza', text: 'Gerar Planilha' })), dicaAlvo('2º')); } }
+      ],
+      recebe: { icone: 'planilha', texto: 'uma planilha .xlsx do bimestre' }
+    },
+    transferidos: {
+      sistema: 'sigeduc', caminho: ['Estudantes', 'Consulta de Estudantes Transferidos'],
+      passos: [
+        { t: 'No SIGEDUC, passe o mouse em **Estudantes** e clique em **Consulta de Estudantes Transferidos**.' },
+        { t: 'Deixe o **Tipo de Transferência** em branco ("-- SELECIONE --"). Assim vêm todas as transferências.',
+          ui: function () {
+            return telaSis(h('span', { class: 'rot', text: 'Tipo de Transferência:' }),
+              h('span', { class: 'lista-sis' }, '-- SELECIONE --', h('span', { text: '▾' })));
+          } },
+        { t: 'Clique em **Gerar Planilha**.',
+          ui: function () { return telaSis(alvo(h('span', { class: 'bt-sis cinza', text: 'Gerar Planilha' })), dicaAlvo()); } }
+      ],
+      recebe: { icone: 'planilha', texto: 'uma planilha .xlsx' }
+    }
+  };
+  const NOME_SISTEMA = { sigeduc: 'SIGEDUC', presenca: 'Sistema Presença' };
 
   /** Cada grupo do cadastro: símbolo e cor (GRUPOS_CADASTRO_BF). */
   const GRUPO_UI = {
@@ -6307,6 +6509,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     // a ativação NÃO é guardada. O histórico de uso é guardado (prefs).
     experimental: { ativo: false, passo: 0, marcas: {} },
     usoExperimental: [], // [{em, acao, periodo, total}], o mais novo primeiro
+    guiasAbertas: {},    // {idDaBase: true}: o "Como baixar" aberto continua aberto quando a tela se refaz
     guarda: 'abrindo',  // 'abrindo', 'idb', 'memoria' (o navegador não deixou) ou 'exemplo'
     iniciada: false,     // true quando o banco já respondeu e a 1ª tela já foi desenhada
     f: {                 // filtros das telas
@@ -6546,7 +6749,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
                          'justificativas': 'justificativas', 'transferidos': 'transferidos' };
 
   /** Extensões que vão ao Leitor. Ele mesmo explica .xls e .ods (formato antigo, LibreOffice). */
-  const EXTENSOES_LIDAS = /^(csv|xlsx|xls|ods|txt)$/i;
+  const EXTENSOES_LIDAS = /^(csv|xlsx|xls|ods|txt|zip)$/i;
 
   /** Recebe os arquivos escolhidos ou soltos. Lê os bytes e manda tudo ao Leitor. */
   async function receberArquivos(lista) {
@@ -6559,7 +6762,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       const ext = (f.name.match(/\.([a-z0-9]+)$/i) || [])[1] || '';
       if (!EXTENSOES_LIDAS.test(ext)) {
         antes.push({ nome: f.name, motivo: ext ? 'É um arquivo .' + ext.toLowerCase() + '.' : 'O arquivo não tem extensão.',
-          oQueFazer: 'A página lê só .csv e .xlsx. Exporte de novo do sistema nesse formato.' });
+          oQueFazer: 'A página lê .csv, .xlsx e o .zip do Sistema Presença. Exporte de novo do sistema nesse formato.' });
       } else novos.push(f);
     });
     if (!novos.length) {
@@ -6897,15 +7100,102 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       h('button', { type: 'button', class: 'bt', onclick: function () { irPara('arquivos'); } }, 'Ir para Arquivos'));
   }
 
+  // ---------------- 6.1 Arquivos: o guia "Como baixar" ----------------
+
+  /** Texto com `**negrito**`. */
+  function rico(texto) {
+    return String(texto).split('**').map(function (parte, i) { return i % 2 ? h('b', { text: parte }) : parte; });
+  }
+
+  /** Um pedaço de tela do sistema. É ilustração: o leitor de tela lê o passo, e não o desenho. */
+  function telaSis() { return h('div', { class: 'tela-sis', 'aria-hidden': 'true' }, [].slice.call(arguments)); }
+  function colSis(rotulo, conteudo) { return h('span', { class: 'col' }, h('span', { class: 'rot', text: rotulo }), conteudo); }
+  function alvo(el) { el.classList.add('alvo'); return el; }
+  function dicaAlvo(ordem) { return h('span', { class: 'dica-alvo', text: '← ' + (ordem ? ordem + ' clique' : 'clique aqui') }); }
+
+  /**
+   * Os ícones dos sistemas, desenhados à mão com as cores de lá: o olho, o
+   * relógio da geração, o ✓, o baixar, o atualizar, o .zip e a planilha.
+   */
+  function iconeSis(nome, rotulo) {
+    const svg = s('svg', rotulo ? { class: 'icone-sis', viewBox: '0 0 24 24', role: 'img', 'aria-label': rotulo }
+                                : { class: 'icone-sis', viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+    const traco = function (d, cor, largura) {
+      return s('path', { d: d, fill: 'none', stroke: cor, 'stroke-width': largura, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    };
+    if (nome === 'olho') {
+      svg.appendChild(s('path', { fill: '#0D5BA8', d: 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z' }));
+    } else if (nome === 'relogio') {
+      svg.appendChild(s('rect', { x: 9, y: 1, width: 6, height: 2.6, rx: 1, fill: '#C2AE00' }));
+      svg.appendChild(s('circle', { cx: 12, cy: 13.5, r: 8.5, fill: '#D9C400' }));
+      svg.appendChild(traco('M12 9v5', '#fff', 2.2));
+    } else if (nome === 'ok') {
+      svg.appendChild(traco('M4 12.5l5 5L20 6.5', '#3DAA4B', 3));
+    } else if (nome === 'baixar') {
+      svg.appendChild(s('rect', { x: 3, y: 3, width: 18, height: 18, rx: 3, fill: '#0D5BA8' }));
+      svg.appendChild(traco('M12 6.5v6.5M8.8 10.2L12 13.4l3.2-3.2M7 15.5h2.8l.9 1.8h2.6l.9-1.8H17', '#fff', 1.8));
+    } else if (nome === 'atualizar') {
+      svg.appendChild(s('path', { fill: '#fff', d: 'M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z' }));
+    } else if (nome === 'zip') {
+      svg.appendChild(s('path', { fill: '#E9B949', d: 'M2 6.5A1.5 1.5 0 0 1 3.5 5h5l2 2h10A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z' }));
+      svg.appendChild(s('path', { d: 'M12 7.5v12', fill: 'none', stroke: '#7A5A12', 'stroke-width': 2, 'stroke-dasharray': '1.6 1.4' }));
+    } else if (nome === 'planilha') {
+      svg.appendChild(s('rect', { x: 3, y: 3, width: 18, height: 18, rx: 2.5, fill: '#1D7044' }));
+      svg.appendChild(traco('M3 9h18M3 15h18M9 3v18', '#fff', 1.4));
+    }
+    return svg;
+  }
+
+  function seloSistema(id) { return h('span', { class: 'sistema ' + id, text: NOME_SISTEMA[id] }); }
+
+  function caminhoMenu(itens) {
+    const partes = [];
+    itens.forEach(function (m, i) {
+      if (i) partes.push(h('span', { class: 'sep', 'aria-hidden': 'true', text: '›' }));
+      partes.push(h('span', { class: 'menu', text: m }));
+    });
+    return h('span', { class: 'caminho' }, partes);
+  }
+
+  /**
+   * Onde baixar um arquivo que falta: o selo do sistema e o caminho no menu,
+   * sempre à vista; os passos, num "Como baixar" que abre e fecha.
+   */
+  function guiaDoArquivo(b) {
+    const g = GUIAS[b.guia || b.id];
+    if (!g) return null;
+    const topo = h('div', { class: 'guia-topo' },
+      h('span', { class: 'so-leitor', text: 'Onde baixar: ' }), seloSistema(g.sistema),
+      h('span', { class: 'so-leitor', text: ', menu ' }), caminhoMenu(g.caminho));
+    if (b.nota) return [topo, h('div', { class: 'onde', style: 'margin-top:4px' }, rico(b.nota))];
+
+    const corpo = h('div', { class: 'guia-corpo' },
+      h('ol', { class: 'passos' }, g.passos.map(function (p) {
+        return h('li', null, h('div', null,
+          h('div', { class: 't' }, rico(p.t)),
+          p.ui ? h('div', { class: 'ui' }, p.ui()) : null));
+      })),
+      g.cuidados && g.cuidados.length ? h('div', { class: 'cuidado' }, h('b', { text: '⚠ Atenção' }),
+        h('ul', null, g.cuidados.map(function (c) { return h('li', null, rico(c)); }))) : null,
+      h('div', { class: 'recebe' }, h('span', { class: 'suave', text: 'Você recebe:' }),
+        h('span', { class: 'arquivo-sis texto' }, iconeSis(g.recebe.icone, ''), g.recebe.texto),
+        h('span', { class: 'suave', text: 'Solte aqui em cima, junto com os outros.' })));
+    const det = h('details', { class: 'guia', open: !!estado.guiasAbertas[b.id],
+      ontoggle: function () { estado.guiasAbertas[b.id] = det.open; } },
+      h('summary', null, h('span', { 'aria-hidden': 'true', text: '📋' }),
+        'Como baixar · ' + g.passos.length + ' passos'), corpo);
+    return [topo, det];
+  }
+
   // ---------------- 6.1 Arquivos ----------------
   function telaArquivos() {
-    const input = h('input', { type: 'file', id: 'escolher', multiple: true, accept: '.csv,.xlsx,.xls,.ods',
+    const input = h('input', { type: 'file', id: 'escolher', multiple: true, accept: '.csv,.xlsx,.xls,.ods,.zip',
       onchange: function (e) { receberArquivos(e.target.files); e.target.value = ''; } });
     const zona = h('label', { class: 'soltar', for: 'escolher', id: 'zona' },
       input,
       h('span', { 'aria-hidden': 'true', style: 'font-size:28px', text: '📂' }),
       h('span', { class: 'grande', text: estado.lendo ? 'Lendo os arquivos…' : 'Solte aqui os arquivos, ou clique para escolher' }),
-      h('span', { class: 'suave pequeno', text: 'Pode escolher todos de uma vez (.csv, .xlsx, .xls ou .ods). A página descobre qual é qual.' }));
+      h('span', { class: 'suave pequeno', text: 'Pode escolher todos de uma vez (.csv, .xlsx ou o .zip do Presença). A página descobre qual é qual.' }));
 
     const bases = estadoDasBases();
     const lista = h('ul', { class: 'lista-conf' }, bases.map(function (b) {
@@ -6920,7 +7210,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
             ? h('div', { class: 'arq' }, h('span', { class: 'so-leitor', text: 'Chegou: ' }), '📄 ', h('b', { text: b.arq.nome }), ' · ', resumoArquivo(b.arq),
                 b.arq.avisos && b.arq.avisos.length ? h('div', { class: 'aviso externo pequeno', style: 'margin-top:4px' }, b.arq.avisos.join(' ')) : null)
             : h('div', { class: 'arq suave' }, h('span', { class: 'so-leitor', text: 'Falta. ' }), b.para),
-          b.arq ? h('div', { class: 'onde', text: b.para }) : h('div', { class: 'onde', text: 'Onde baixar: ' + b.onde }),
+          b.arq ? h('div', { class: 'onde', text: b.para }) : guiaDoArquivo(b),
           b.id === 'presenca' ? linhaAnteriores() : null),
         b.arq ? h('button', { type: 'button', class: 'bt sec mini', 'aria-label': 'Tirar ' + b.arq.nome,
           onclick: function () { tirarArquivo(b.arq.id); } }, 'Tirar') : h('span'));
@@ -6962,6 +7252,10 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       h('div', { class: 'cart' },
         h('h3', { text: 'O que chegou e o que falta' }),
         h('p', { class: 'suave pequeno', style: 'margin:0 0 4px', text: 'Para conferir o cadastro bastam os 2 primeiros. Os outros servem para o lote e para a confiança.' }),
+        h('div', { class: 'mapa-sis' },
+          h('span', null, seloSistema('sigeduc'), ' base, frequência mensal (2 meses), justificativas e transferidos'),
+          h('span', null, seloSistema('presenca'), ' relatório de frequência'),
+          h('span', null, 'Em cada um, abra ', h('b', { text: '📋 Como baixar' }), '.')),
         lista),
       h('div', { class: 'botoes' },
         estado.arquivos.length && !estado.demo ? h('button', { type: 'button', class: 'bt sec', onclick: function () {

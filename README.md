@@ -19,13 +19,17 @@ oficial continua nesses sistemas.
 ## Como usar
 
 1. Abra a página.
-2. Solte os arquivos na tela **Arquivos**, todos de uma vez:
-   - SIGEDUC: estudantes com dados (`.xlsx`). **Exporte filtrando pela sua
-     escola**: a planilha da rede inteira é recusada.
-   - Sistema Presença: relatório de frequência do período (`.csv`).
-   - SIGEDUC: Frequência Mensal dos Estudantes, um arquivo por mês.
-   - SIGEDUC: Justificativas de Baixa Frequência.
-   - SIGEDUC: Estudantes Transferidos.
+2. Solte os arquivos na tela **Arquivos**, todos de uma vez. Na página, cada
+   arquivo que falta tem o botão **📋 Como baixar**, com o passo a passo.
+
+   | Arquivo | Onde baixar |
+   | --- | --- |
+   | Base (obrigatória) | SIGEDUC → Estudantes → Consulta Avançada de Estudantes → Gerar Planilha com Dados Discente. **Só a sua escola**: a da rede inteira é recusada. |
+   | Relatório de frequência (obrigatório) | Sistema Presença → Relatório → Registro da Frequência → Pesquisar → olho (coluna Ação) → Gerar CSV → Atualizar até o ✓ → baixar. **Solte o .zip como veio.** |
+   | Frequência mensal, 1 por mês | SIGEDUC → Diário de Classe → Relatório de Frequência Mensal dos Estudantes → Gerar Planilha |
+   | Justificativas | SIGEDUC → Relatórios → Relatórios de Pendências → Relatório de Justificativas de Baixa Frequência → Buscar, espere a lista → Gerar Planilha |
+   | Transferidos (opcional) | SIGEDUC → Estudantes → Consulta de Estudantes Transferidos → Tipo de Transferência em branco → Gerar Planilha |
+
 3. Siga as telas, de cima para baixo.
 
 O nome da escola vem da base do SIGEDUC. Nada da escola fica no código.
@@ -71,5 +75,19 @@ O lançamento automático da frequência no Sistema Presença, com o favorito
   transferência e salva no Presença o que bate com o lote. Na dúvida, ele
   para e diz o motivo. **Esc** para tudo.
 
-SIAE · Sistema Integrado de Apoio Escolar. A escola em dia.
+## Publicar no GitHub Pages
+
+Esta pasta já está pronta: `index.html` é a página inteira, num arquivo só.
+
+1. Crie um repositório e envie os arquivos desta pasta (`index.html`,
+   `README.md` e `.nojekyll`).
+2. No repositório: **Settings → Pages → Build and deployment → Deploy from a
+   branch**. Escolha a branch principal e a pasta `/ (root)`. Salve.
+3. Em alguns minutos, o endereço aparece na mesma tela.
+
+Para atualizar, troque o `index.html` pelo novo.
+
+---
+
+♜ SIAE · Sistema Integrado de Apoio Escolar. A escola em dia.
 Desenvolvido por Ytalo Simôa ([@simoaweb](https://instagram.com/simoaweb)).
