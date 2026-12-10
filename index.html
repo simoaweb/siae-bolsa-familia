@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BOLSA-FAMILIA.html: página montada por fonte\montar.js em 10/12/2026 às 14:20.
+<!-- BOLSA-FAMILIA.html: página montada por fonte\montar.js em 10/12/2026 às 14:40.
      Não edite este arquivo. Edite os arquivos de fonte\ e rode de novo: node fonte\montar.js -->
 <html lang="pt-BR">
 <head>
@@ -91,6 +91,8 @@ body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 14px/
 .topo h1 { font-size: 16px; margin: 0; letter-spacing: -.01em; }
 .topo .escola { font-size: 12px; color: #C9D6E8; }
 .topo .marca { font-weight: 800; letter-spacing: .02em; }
+.topo .ir-inicio { color: inherit; text-decoration: none; border-radius: 4px; }
+.topo .ir-inicio:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Assinatura do SIAE no fim do trilho e na ajuda. Não sai na impressão (decisão 175 do SIAE). */
 .assinatura { font-size: 11px; color: var(--suave); line-height: 1.45; margin-top: 8px; }
 .assinatura a { color: inherit; }
@@ -104,7 +106,7 @@ body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 14px/
 .topo .periodo { font-size: 12px; background: rgba(255,255,255,.12); padding: 2px 9px; border-radius: 999px; }
 .topo .acoes { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
 .topo button { font: 600 12.5px var(--ui); color: #fff; background: rgba(255,255,255,.1);
-  border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 6px 10px; cursor: pointer; min-height: 32px; }
+  border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 6px 10px; cursor: pointer; min-height: 36px; }
 .topo button:hover { background: rgba(255,255,255,.2); }
 .topo button:disabled { opacity: .45; cursor: not-allowed; }
 .faixa-demo { background: var(--externo-bg); color: var(--externo-tx);
@@ -116,7 +118,7 @@ body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 14px/
   color: var(--suave); padding: 10px 10px 3px; }
 .trilho button { display: flex; align-items: center; gap: 9px; width: 100%; font: 500 13.5px var(--ui);
   color: var(--tinta); text-align: left; background: none; border: 0; padding: 8px 10px;
-  border-radius: 7px; cursor: pointer; min-height: 36px; }
+  border-radius: 7px; cursor: pointer; min-height: 40px; }
 .trilho button:hover { background: var(--realce); }
 .trilho button[aria-current="page"] { background: var(--azul); color: var(--papel); font-weight: 600; }
 .trilho .ic { width: 20px; text-align: center; font-size: 15px; }
@@ -141,14 +143,15 @@ h3 { font-size: 15px; margin: 0 0 6px; }
   min-width: 0; }
 .grade2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; align-items: start; }
 .pilha > * + * { margin-top: 14px; }
-.bt { font: 600 13px var(--ui); border: 0; border-radius: 7px; padding: 8px 14px; min-height: 36px;
+.bt { font: 600 13px var(--ui); border: 0; border-radius: 7px; padding: 8px 14px; min-height: 38px;
   cursor: pointer; background: var(--azul); color: var(--papel); box-shadow: var(--sombra-1);
   transition: background-color var(--t-rapido) var(--ease-vai), transform var(--t-rapido) var(--ease-vai); }
 .bt:hover:not(:disabled) { background: var(--azul-claro); box-shadow: var(--sombra-2); }
 .bt.sec { background: var(--papel-2); color: var(--tinta); border: 1px solid var(--linha); box-shadow: none; }
 .bt.sec:hover:not(:disabled) { background: var(--realce); }
 .bt.perigo { background: #A32020; color: #fff; }
-.bt.mini { padding: 3px 9px; min-height: 28px; font-size: 12px; }
+.bt.mini { padding: 4px 10px; min-height: 32px; font-size: 12px; }
+.bt.grande { min-height: 48px; padding: 12px 22px; font-size: 15px; border-radius: 9px; }
 .bt:active:not(:disabled) { transform: scale(.97); }
 .bt:disabled { opacity: .5; cursor: not-allowed; }
 .linkbt { background: none; border: 0; padding: 0; font: inherit; color: var(--azul-claro); text-decoration: underline;
@@ -161,7 +164,7 @@ label.rot, .rot { display: block; font: 600 11px var(--ui); letter-spacing: .05e
   color: var(--suave); margin-bottom: 3px; }
 input[type=text], input[type=search], select, textarea { font: 400 13.5px var(--ui); color: var(--tinta);
   background: var(--papel-2); border: 1px solid var(--linha); border-radius: 6px; padding: 6px 8px; width: 100%;
-  min-height: 34px; }
+  min-height: 36px; }
 textarea { resize: vertical; }
 /* A anotação cresce com o texto (Edge e Chrome); nos outros, a pessoa puxa o canto. */
 .c-notas textarea { field-sizing: content; min-height: 34px; max-height: 180px; line-height: 1.4; }
@@ -184,7 +187,7 @@ textarea { resize: vertical; }
 .n-bom { background: var(--bom-bg); color: var(--bom-tx); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { font: 500 12.5px var(--ui); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linha);
-  background: var(--papel); color: var(--tinta); cursor: pointer; min-height: 30px; }
+  background: var(--papel); color: var(--tinta); cursor: pointer; min-height: 34px; }
 .chip[aria-pressed="true"] { background: var(--azul); color: var(--papel); border-color: var(--azul); }
 .suave { color: var(--suave); }
 .pequeno { font-size: 12.5px; }
@@ -247,7 +250,7 @@ details.secao > .corpo { padding: 0 16px 14px; }
 details.guia { margin-top: 8px; }
 details.guia > summary { display: inline-flex; gap: 6px; align-items: center; list-style: none;
   font: 600 12.5px var(--ui); color: var(--tinta); padding: 4px 12px; border: 1px solid var(--linha);
-  border-radius: 999px; background: var(--papel); min-height: 30px; }
+  border-radius: 999px; background: var(--papel); min-height: 34px; cursor: pointer; }
 details.guia > summary::-webkit-details-marker { display: none; }
 details.guia > summary::after { content: '▾'; color: var(--suave); }
 details.guia[open] > summary { background: var(--realce); border-color: var(--azul-claro); }
@@ -481,6 +484,55 @@ dialog { border: 1px solid var(--linha); border-radius: 12px; padding: 18px 20px
 dialog::backdrop { background: rgba(16, 24, 40, .45); }
 
 /* ======================================================================
+   9b. INÍCIO: boas-vindas, para que serve, 4 passos, privacidade
+   Uma ação principal só (lei de Hick). Os passos são 4 (lei de Miller).
+   ====================================================================== */
+.inicio { max-width: 980px; }
+.boas-vindas { background: linear-gradient(135deg, #1F3864 0%, #2E5090 100%); color: #fff; border-radius: 14px;
+  padding: 26px 28px; box-shadow: var(--sombra-2); }
+.boas-vindas .selo-marca { font: 700 12px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: #C9D6E8; }
+.tela .boas-vindas h2 { font-size: 26px; line-height: 1.2; margin: 6px 0 8px; letter-spacing: -.02em; color: #fff; outline: none; }
+.boas-vindas .lead { font-size: 15.5px; line-height: 1.55; max-width: 62ch; margin: 0 0 18px; color: #E6EDF7; }
+.boas-vindas .botoes { gap: 10px; }
+.boas-vindas .bt { background: #fff; color: #1F3864; }
+.boas-vindas .bt:hover:not(:disabled) { background: #EAF0FA; }
+.boas-vindas .bt.sec { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .45); }
+.boas-vindas .bt.sec:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+.boas-vindas .tranquilo { margin: 14px 0 0; font-size: 13px; color: #C9D6E8; }
+.inicio h3 { font-size: 16px; margin: 0 0 10px; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tres .cart { border-top: 4px solid var(--cor, var(--azul-claro)); }
+.tres .cart .ic { font-size: 22px; line-height: 1; }
+.tres .cart b { display: block; margin: 8px 0 4px; font-size: 14px; }
+.tres .cart p { margin: 0; font-size: 13.5px; color: var(--suave); line-height: 1.5; }
+.trilha-passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  counter-reset: p; }
+.trilha-passos li { counter-increment: p; position: relative; background: var(--papel); border: 1px solid var(--linha);
+  border-radius: 10px; padding: 14px 14px 14px 52px; min-height: 100%; }
+.trilha-passos li::before { content: counter(p); position: absolute; left: 14px; top: 14px; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--azul); color: var(--papel); display: grid; place-items: center; font: 700 14px var(--ui); }
+.trilha-passos b { display: block; font-size: 14px; margin-bottom: 3px; }
+.trilha-passos p { margin: 0; font-size: 13px; color: var(--suave); line-height: 1.5; }
+.seguro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; list-style: none; margin: 0; padding: 0; }
+.seguro li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; font-size: 13.5px; line-height: 1.5; }
+.seguro .ic { font-size: 18px; line-height: 1.3; }
+.seguro b { display: block; }
+.glossario { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 10px 0 0; font-size: 13.5px; }
+.glossario dt { font-weight: 700; }
+.glossario dd { margin: 0; color: var(--suave); }
+.fim-inicio { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+@media (max-width: 860px) {
+  .tres, .trilha-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .boas-vindas { padding: 20px 18px; }
+  .tela .boas-vindas h2 { font-size: 22px; }
+  .tres, .trilha-passos, .seguro { grid-template-columns: minmax(0, 1fr); }
+  .glossario { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .glossario dd { margin-bottom: 6px; }
+}
+
+/* ======================================================================
    10. JANELA ESTREITA (590 px) E MOVIMENTO
    ====================================================================== */
 @media (max-width: 860px) {
@@ -508,9 +560,62 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
   .item-campos .c-data { flex: 1 1 140px; }
   .item-campos .c-status { max-width: none; }
 }
-.tela:not([hidden]) { animation: entra var(--t-medio) var(--ease-sai); }
-.sem-movimento .tela { animation: none; }
-@keyframes entra { from { opacity: 0; transform: translateY(5px); } }
+/* ----------------------------------------------------------------------
+   MOVIMENTO COM SENTIDO. Os princípios da animação, em dose pequena.
+   Nenhum movimento passa de 240 ms (decisão 152). Quem pede menos
+   movimento no sistema não vê nenhum (regra no fim desta seção).
+   ---------------------------------------------------------------------- */
+/* Encenação e sobreposição: a tela entra só quando muda de tela, e não a
+   cada tecla. Os blocos entram em sequência, com 30 ms entre eles. */
+.tela.entra { animation: entra var(--t-medio) var(--ease-sai) both; }
+.tela.entra > * { animation: entra var(--t-medio) var(--ease-sai) both; }
+.tela.entra > :nth-child(2) { animation-delay: 30ms; }
+.tela.entra > :nth-child(3) { animation-delay: 60ms; }
+.tela.entra > :nth-child(n+4) { animation-delay: 90ms; }
+.sem-movimento .tela, .sem-movimento .tela > * { animation: none !important; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+/* Comprimir e esticar: o botão apertado achata um pouco. */
+.bt:active:not(:disabled), .chip:active { transform: scale(1.02, .93); }
+/* Desenho sólido: o botão tem uma borda de baixo mais escura e "afunda" ao apertar. */
+.bt:not(.sec) { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .2), var(--sombra-1); }
+.bt:not(.sec):active:not(:disabled) { box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25); }
+/* Antecipação: a seta recua um pouco antes de avançar. */
+.seta-vai { display: inline-block; margin-left: 4px; }
+.bt:hover .seta-vai, .bt:focus-visible .seta-vai { animation: antecipa var(--t-longo) var(--ease-vai) both; }
+@keyframes antecipa { 0% { transform: translateX(0); } 35% { transform: translateX(-3px); } 100% { transform: translateX(4px); } }
+/* Pose a pose, continuidade e exagero: a marca que chega cresce além do
+   tamanho e volta (3 poses). Só no arquivo novo. */
+.marca-conf.novo, .festa { animation: pop var(--t-longo) var(--ease-sai) both; }
+@keyframes pop { 0% { transform: scale(.5); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+.festa { transform-origin: left center; }
+@keyframes pop-leve { 0% { transform: scale(.96); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+.festa.aviso { animation-name: pop-leve; }
+/* Feedback exagerado: o campo com erro balança, como quem diz "não". */
+.treme { animation: treme var(--t-longo) var(--ease-vai); }
+@keyframes treme { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } 100% { transform: translateX(0); } }
+/* Em arco, com ação secundária: na área de soltar, a pasta sobe em curva e
+   a borda fica firme. */
+.soltar .icone-zona { display: inline-block; font-size: 30px; line-height: 1; }
+.soltar:hover .icone-zona, .soltar.sobre .icone-zona { animation: arco var(--t-longo) var(--ease-sai) both; }
+@keyframes arco { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(3px, -6px) rotate(-6deg); } 100% { transform: translate(0, -7px) rotate(-3deg); } }
+/* Limiar de Doherty: enquanto lê, a área de soltar mostra que está trabalhando. */
+.soltar.lendo { cursor: progress; border-style: solid; }
+.girando { display: inline-block; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--linha);
+  border-top-color: var(--azul-claro); animation: gira 700ms linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+/* Cartão que leva a outro lugar sobe um pouco ao passar o mouse; a seta anda junto. */
+.placa:has(button) { transition: transform var(--t-rapido) var(--ease-vai), box-shadow var(--t-rapido) var(--ease-vai); }
+.placa:has(button):hover { transform: translateY(-2px); box-shadow: var(--sombra-2); }
+/* O próximo passo, no trilho: um ponto laranja, que aparece com um pulo. */
+.trilho .prox { width: 9px; height: 9px; border-radius: 50%; background: #E8890C; margin-left: auto; flex: none;
+  animation: pop var(--t-longo) var(--ease-sai) both; }
+.trilho .selo + .prox { margin-left: 6px; }
+/* Lei de Fitts: alvos maiores. O link ganha uma área de toque invisível em volta. */
+.linkbt { position: relative; }
+.linkbt::after { content: ''; position: absolute; inset: -6px -4px; }
+@media (max-width: 620px) {
+  .bt, .bt.mini, .chip, .trilho button { min-height: 40px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
@@ -546,7 +651,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="app" id="app">
   <header class="topo">
-    <h1><span class="marca" title="SIAE · Sistema Integrado de Apoio Escolar">♜ SIAE</span> · Bolsa Família</h1>
+    <h1><a href="#tela=inicio" id="ir-inicio" class="ir-inicio" title="Ir para o Início (Alt+0)"><span class="marca" title="SIAE · Sistema Integrado de Apoio Escolar">♜ SIAE</span> · Bolsa Família</a></h1>
     <span class="escola" id="topo-escola"></span>
     <span class="periodo" id="topo-periodo" hidden></span>
     <div class="acoes">
@@ -555,7 +660,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
       <button type="button" id="bt-tema" title="Trocar o tema"><span aria-hidden="true">◐</span> <span class="txt" id="tema-rotulo">Tema: automático</span></button>
     </div>
   </header>
-  <div class="faixa-demo" id="faixa-demo" hidden>🧪 Exemplo com dados inventados. Nada aqui é de estudante real, e nada do que você digitar é guardado. No exemplo, hoje é <span id="faixa-demo-hoje"></span>. <button type="button" class="linkbt" id="bt-sair-demo">Sair do exemplo</button></div>
+  <div class="faixa-demo" id="faixa-demo" hidden>🧪 Exemplo com dados inventados. Nada aqui é de estudante real, e nada do que você digitar é guardado. No exemplo, a data de hoje é <span id="faixa-demo-hoje"></span>. <button type="button" class="linkbt" id="bt-sair-demo">Sair do exemplo</button></div>
   <nav class="trilho" id="trilho" aria-label="Telas"></nav>
   <main id="conteudo" tabindex="-1"></main>
 </div>
@@ -2034,7 +2139,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
       return { erro: 'O arquivo tem estudantes de mais de uma escola (' + escolas.length + ' unidades).\n\n' +
         'A conferência trata quem está no relatório e não está na nossa base como estudante que ' +
         'SAIU daqui. Com a rede inteira no arquivo, cada estudante das outras unidades viraria um ' +
-        'pedido de transferência de saída. Exporte o relatório da nossa escola.' };
+        'pedido de transferência de saída. Exporte o relatório da sua escola.' };
     }
     // Asserção 3 (absorverRelatorioPresenca): o período é do ano letivo.
     const ciclo = linhas[0].ciclo || periodo.rotulo || String(anoLetivo);
@@ -2277,7 +2382,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
         '). Gere um arquivo para cada mês.' };
     }
     if (Object.keys(escolas).length > 1) {
-      return { erro: 'O arquivo tem mais de uma escola. Gere o relatório só da nossa escola.' };
+      return { erro: 'O arquivo tem mais de uma escola. Gere o relatório só da sua escola.' };
     }
     const mes = lista[0];
     const a = Number(ano || Comum.config.anoLetivo);
@@ -4135,7 +4240,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
       'por conferido.',
     'SOLICITAR ENTRADA':
       'No Sistema Presença, busque o estudante pelo NIS e altere o INEP para o da ' +
-      'nossa escola. NÃO desmarque no SIGEDUC: o cadastro está certo.',
+      'sua escola. NÃO desmarque no SIGEDUC: o cadastro está certo.',
     'SOLICITAR SAÍDA':
       'Constam no relatório do Sistema Presença e não foram achados no SIGEDUC: ' +
       'provavelmente saíram e a transferência não foi concluída. Solicite a saída ' +
@@ -4198,7 +4303,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
              'meses já é nossa. Outros estão aqui há mais tempo e nunca ' +
              'constaram em relatório nosso. Nos dois casos, o Sistema Presença ' +
              'ainda não sabe que são nossos: busque o estudante pelo NIS lá e ' +
-             'mude o INEP para o da nossa escola.' },
+             'mude o INEP para o da sua escola.' },
     { chave: 'ORIGEM', id: 'COBRAR DA ORIGEM', emoji: '↩️',
       acoes: ['COBRAR ORIGEM'], nivel: 'externo',
       titulo: 'COBRAR DA ORIGEM', onde: BF_ONDE.ORIGEM,
@@ -4208,7 +4313,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
     { chave: 'SIGEDUC', id: 'ACERTAR NO SIGEDUC', emoji: '✏️',
       acoes: ['MARCAR SIM', 'INFORMAR PARTICIPAÇÃO', 'CADASTRAR NIS', 'DESMARCAR'],
       nivel: 'interno', titulo: 'ACERTAR NO SIGEDUC', onde: BF_ONDE.SIGEDUC,
-      texto: 'Resolve-se no SIGEDUC, hoje, sem depender de ninguém. Anote a ' +
+      texto: 'Resolva no SIGEDUC, hoje, sem depender de ninguém. Anote a ' +
              'data quando fizer. Tirar o "Sim" é a única ação da lista que tira ' +
              'direito de alguém: antes, confirme que a escola não aceitou ' +
              'pedido de transferência do estudante para outra escola.' },
@@ -5027,7 +5132,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
         ' unidades).\n\nA conferência trata quem está no relatório e não está na ' +
         'nossa base como estudante que SAIU daqui. Com a rede inteira no arquivo, ' +
         'cada estudante das outras unidades viraria um pedido de transferência de ' +
-        'saída. Exporte o relatório da nossa escola.', avisos: avisos };
+        'saída. Exporte o relatório da sua escola.', avisos: avisos };
     }
     if (listaEscolas.length === 1 && nossa) {
       // Palavras significativas, e não igualdade: uma preposição não recusa o
@@ -6231,7 +6336,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
      'dividir SILVA não prova nada. A série desempata, mas nunca decide sozinha. Cada estudante ' +
      'da base só é ligado uma vez.'],
     ['NIS DIFERENTE NAS DUAS BASES É ERRO GRAVE',
-     'Há duas causas possíveis e OPOSTAS: o NIS foi ligado à nossa escola por engano no Sistema ' +
+     'Há duas causas possíveis e OPOSTAS: o NIS foi ligado à sua escola por engano no Sistema ' +
      'Presença (o estudante pode nem ser nosso), ou foi digitado errado na matrícula (é nosso, ' +
      'basta corrigir). Só conferindo os dois sistemas se sabe. O caso irmão: NIS IGUAL com nomes ' +
      'bem diferentes.'],
@@ -6249,7 +6354,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
      'escola anterior; na saída, o empate fica conosco.'],
     ['TIRAR O "SIM" É A ÚNICA AÇÃO QUE TIRA DIREITO',
      'Quem o SIGEDUC marca "Sim", está fora do relatório e chegou antes do período pode ter ' +
-     'perdido o benefício, ou pode nunca ter sido ligado à nossa escola. Com os relatórios ' +
+     'perdido o benefício, ou pode nunca ter sido ligado à sua escola. Com os relatórios ' +
      'anteriores, a página separa os dois casos. Sem eles, a linha vem com uma ressalva em âmbar: ' +
      'busque o NIS no Sistema Presença antes de desmarcar.'],
     ['FREQUÊNCIA: O LIMITE É O DO PÚBLICO DE CADA UM',
@@ -6351,18 +6456,18 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
    */
   const BASES = [
     { id: 'base', titulo: 'Base do SIGEDUC', papel: 'obrigatória', nivel: 'grave',
-      para: 'Quem está matriculado, NIS, família e endereço. Sem ela, nada funciona.' },
+      para: 'Lista quem está matriculado, com NIS, família e endereço. Sem ela, a página não funciona.' },
     { id: 'presenca', titulo: 'Relatório do Sistema Presença', papel: 'obrigatório para conferir', nivel: 'grave',
-      para: 'Quem recebe o benefício e a frequência do período. É a fonte oficial.' },
+      para: 'Lista quem recebe o benefício e a frequência do período. É a fonte oficial.' },
     { id: 'mes1', titulo: 'Frequência mensal · 1º mês', papel: 'para o lote', nivel: 'interno',
-      para: 'A frequência que você lança no Sistema Presença.' },
+      para: 'A frequência do 1º mês, como está no diário de classe. Entra no lote do Presença.' },
     { id: 'mes2', titulo: 'Frequência mensal · 2º mês', papel: 'para o lote', nivel: 'interno',
-      para: 'O outro mês do período.', guia: 'mes1',
+      para: 'A frequência do 2º mês do período.', guia: 'mes1',
       nota: 'Mesmo passo a passo do 1º mês. Troque só o **Mês**.' },
     { id: 'justificativas', titulo: 'Justificativas de baixa frequência', papel: 'para o lote', nivel: 'interno',
-      para: 'O código do motivo de quem ficou abaixo do limite.' },
+      para: 'O motivo das faltas de quem ficou abaixo do limite. Entra no lote do Presença.' },
     { id: 'transferidos', titulo: 'Relatório de transferidos', papel: 'opcional', nivel: 'espera',
-      para: 'A data e o destino de quem saiu. Melhora a confiança de SAÍRAM DAQUI.' }
+      para: 'A data e o destino de quem saiu da escola. Deixa mais segura a lista do grupo SAÍRAM DAQUI.' }
   ];
 
   /**
@@ -6554,7 +6659,12 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     '🟡': { palavra: 'perto do limite', classe: 'f-amarelo' }
   };
 
+  /**
+   * As telas, na ordem do trilho. `num` é o atalho Alt+número. O Início
+   * fica em Alt+0, fora da contagem dos passos.
+   */
   const TELAS = [
+    { id: 'inicio', ic: '🏠', nome: 'Início', num: 0 },
     { id: 'arquivos', ic: '📂', nome: 'Arquivos', num: 1 },
     { id: 'visao', ic: '📊', nome: 'Visão geral', num: 2 },
     { id: 'cadastro', ic: '🔄', nome: 'Cadastro', num: 3 },
@@ -6767,6 +6877,23 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     return Math.round((b - a) / 86400000);
   }
   function semAc(t) { return C.semAcento(t || ''); }
+  function soDigitos(t) { return String(t || '').replace(/\D/g, ''); }
+  /**
+   * Busca por número: compara só os dígitos. Aceita o NIS ou a matrícula
+   * com ponto, traço ou espaço, do jeito que a pessoa copiou (lei de Postel).
+   */
+  function bateNumero(valor, busca) {
+    const b = soDigitos(busca);
+    return b.length >= 3 && soDigitos(valor).indexOf(b) >= 0;
+  }
+  /**
+   * O NIS em blocos, como no cartão do benefício: 123.45678.90-1. Em blocos,
+   * o olho compara mais fácil (lei de Miller). Outro tamanho fica como veio.
+   */
+  function nisLegivel(nis) {
+    const d = soDigitos(nis);
+    return d.length === 11 ? d.slice(0, 3) + '.' + d.slice(3, 8) + '.' + d.slice(8, 10) + '-' + d.slice(10) : String(nis || '');
+  }
   function primeiroNome(nome) { return String(nome || '').split(' ')[0]; }
   /** "Período: 2026(Agosto/Setembro)" ou "2026(Agosto/Setembro)" → "agosto/setembro de 2026". */
   function rotuloPeriodo(r) {
@@ -7064,16 +7191,24 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
   // ======================================================================
   //  6. TELAS. render() redesenha o trilho e a tela aberta.
   // ======================================================================
+  let ultimaTela = '';
+  // O que já "pulou" na tela: a festa acontece uma vez, e não a cada redesenho.
+  let marcasVistas = {}, conferenciaVista = false;
   function render() {
     renderTopo();
     renderTrilho();
     const main = $('conteudo');
-    const desenhar = { arquivos: telaArquivos, visao: telaVisao, cadastro: telaCadastro, frequencia: telaFrequencia,
+    const desenhar = { inicio: telaInicio, arquivos: telaArquivos, visao: telaVisao, cadastro: telaCadastro, frequencia: telaFrequencia,
                        familias: telaFamilias, lote: telaLote, ajuda: telaAjuda, privacidade: telaPrivacidade }[estado.tela];
     // Quem digita numa busca não perde o foco nem o cursor quando a tela é redesenhada.
     const ativo = document.activeElement, foco = ativo && ativo.id;
     const cursor = ativo && typeof ativo.selectionStart === 'number' ? [ativo.selectionStart, ativo.selectionEnd] : null;
-    main.replaceChildren(desenhar());
+    const tela = desenhar();
+    // A entrada anima só quando a tela muda. Redesenhar a mesma tela (uma
+    // tecla na busca, um filtro) não pisca.
+    if (estado.tela !== ultimaTela && tela.classList) tela.classList.add('entra');
+    ultimaTela = estado.tela;
+    main.replaceChildren(tela);
     const novo = foco && $(foco);
     if (novo && main.contains(novo)) {
       novo.focus();
@@ -7082,6 +7217,8 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
   }
 
   function irPara(tela, focar) {
+    // Quem sai do Início já viu as boas-vindas: na próxima visita, a página abre em Arquivos.
+    if (estado.tela === 'inicio' && tela !== 'inicio') marcarBoasVindasVistas();
     estado.tela = tela;
     if (history.replaceState) {
       const base = estado.demo ? '#demo&tela=' : '#tela=';
@@ -7089,7 +7226,26 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     }
     render();
     window.scrollTo(0, 0);
-    if (focar !== false) { const t = document.querySelector('.tela > h2'); if (t) t.focus(); }
+    if (focar !== false) { const t = document.querySelector('.tela h2'); if (t) t.focus(); }
+  }
+
+  /** Lei do uso frequente: quem já conhece a página não passa de novo pelas boas-vindas. */
+  function marcarBoasVindasVistas() { try { localStorage.setItem('bf-boas-vindas', '1'); } catch (e) { /* sem localStorage */ } }
+  function boasVindasVistas() { try { return localStorage.getItem('bf-boas-vindas') === '1'; } catch (e) { return false; } }
+
+  /**
+   * O próximo passo, pelo que já chegou: sem os 2 arquivos, Arquivos; com
+   * pendência, Cadastro; sem pendência, Frequência. Aparece no trilho como
+   * um ponto laranja.
+   */
+  function proximoPasso() {
+    if (!temBase() || !temPresenca()) return 'arquivos';
+    const r = resOk();
+    if (!r) return 'arquivos';
+    const p = progresso();
+    if (p.aFazer + p.andando > 0) return 'cadastro';
+    if ((r.frequencia || []).length) return 'frequencia';
+    return null;
   }
 
   /** O nome da escola vem da base do SIGEDUC que a pessoa soltou. Sem base, fica vazio. */
@@ -7120,15 +7276,19 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       selo.lote = { t: r.lote && r.lote.pronto ? '✓' : '' };
     }
     if (estado.familias && estado.familias.disponivel) selo.familias = { t: String((estado.familias.grupos || []).length) };
-    const itens = [h('div', { class: 'grupo', text: 'Passo a passo' })];
+    const prox = proximoPasso();
+    const itens = [];
     TELAS.forEach(function (t, i) {
+      if (t.id === 'arquivos') itens.push(h('div', { class: 'grupo', text: 'Passo a passo' }));
       if (t.rodape && !TELAS[i - 1].rodape) itens.push(h('div', { class: 'grupo', text: 'Ajuda' }));
       const sl = selo[t.id];
+      const ehProx = prox === t.id && estado.tela !== t.id;
       itens.push(h('button', { type: 'button', class: t.rodape ? 'ajuda' : null, 'aria-current': estado.tela === t.id ? 'page' : null,
-        title: t.nome + ' (Alt+' + t.num + ')', onclick: function () { irPara(t.id); } },
-        h('span', { class: 'num', 'aria-hidden': 'true', text: t.rodape ? '' : t.num }),
+        title: t.nome + ' (Alt+' + t.num + ')' + (ehProx ? ' · próximo passo' : ''), onclick: function () { irPara(t.id); } },
+        h('span', { class: 'num', 'aria-hidden': 'true', text: t.rodape || !t.num ? '' : t.num }),
         h('span', { class: 'ic', 'aria-hidden': 'true', text: t.ic }), h('span', { class: 'nome-tela', text: t.nome }),
-        sl && sl.t ? h('span', { class: 'selo' + (sl.grave ? ' grave' : ''), text: sl.t }) : null));
+        sl && sl.t ? h('span', { class: 'selo' + (sl.grave ? ' grave' : ''), text: sl.t }) : null,
+        ehProx ? [h('span', { class: 'prox', 'aria-hidden': 'true' }), h('span', { class: 'so-leitor', text: ' (próximo passo)' })] : null));
     });
     itens.push(h('div', { class: 'rodape' },
       estado.demo ? '🧪 Exemplo: nada é guardado.'
@@ -7349,20 +7509,112 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     return [topo, det];
   }
 
+  // ---------------- 6.0 Início ----------------
+  /**
+   * As boas-vindas: o que a página faz, em 4 passos, e o que acontece com os
+   * dados. Escrita para quem nunca viu o SIAE. Tem uma ação principal só,
+   * repetida no fim (lei de Hick). Quem já tem arquivos abertos vê
+   * "Continuar" em vez de "Começar".
+   */
+  function telaInicio() {
+    const exemplo = !!globalThis.BF_EXEMPLO && !estado.demo;
+    const prox = proximoPasso();
+    const comecou = estado.arquivos.length > 0;
+    const destino = comecou && prox ? prox : 'arquivos';
+    const nomeDestino = (TELAS.find(function (t) { return t.id === destino; }) || {}).nome;
+    const principal = function (id) {
+      return h('button', { type: 'button', class: 'bt grande', id: id, onclick: function () { irPara(destino); } },
+        comecou ? 'Continuar em ' + nomeDestino : 'Começar: escolher os arquivos', h('span', { class: 'seta-vai', 'aria-hidden': 'true', text: '→' }));
+    };
+    const cartao = function (ic, cor, titulo, texto) {
+      return h('div', { class: 'cart', style: '--cor:' + cor }, h('span', { class: 'ic', 'aria-hidden': 'true', text: ic }), h('b', { text: titulo }), h('p', { text: texto }));
+    };
+    const passo = function (titulo, texto) { return h('li', null, h('b', { text: titulo }), h('p', { text: texto })); };
+    const seguro = function (ic, titulo, texto) {
+      return h('li', null, h('span', { class: 'ic', 'aria-hidden': 'true', text: ic }), h('div', null, h('b', { text: titulo }), texto));
+    };
+    const termo = function (t, d) { return [h('dt', { text: t }), h('dd', { text: d })]; };
+
+    return h('section', { class: 'tela pilha inicio', 'aria-labelledby': 'h-inicio' },
+      h('div', { class: 'boas-vindas' },
+        h('div', { class: 'selo-marca', text: MARCA.SIMBOLO + ' ' + MARCA.NOME + ' · Bolsa Família' }),
+        h('h2', { id: 'h-inicio', tabindex: '-1', text: 'Boas-vindas! Vamos conferir o Bolsa Família da sua escola.' }),
+        h('p', { class: 'lead', text: 'Esta página compara o cadastro do SIGEDUC com o relatório do Sistema Presença e mostra, ' +
+          'estudante por estudante, o que precisa ser acertado, onde e em que ordem. Você não precisa conhecer o SIAE: basta este navegador.' }),
+        h('div', { class: 'botoes' }, principal('bt-comecar'),
+          exemplo ? h('button', { type: 'button', class: 'bt sec', onclick: function () { marcarBoasVindasVistas(); entrarDemo(); } }, 'Ver um exemplo antes') : null),
+        h('p', { class: 'tranquilo', text: '🔒 Os dados dos estudantes não saem deste computador.' })),
+
+      h('section', { 'aria-labelledby': 'h-para' },
+        h('h3', { id: 'h-para', text: 'Para que serve' }),
+        h('div', { class: 'tres' },
+          cartao('⚖️', 'var(--externo-tx)', 'O problema',
+            'O SIGEDUC e o Sistema Presença precisam dizer a mesma coisa sobre quem recebe o Bolsa Família. ' +
+            'Quando não dizem, a frequência pode ficar sem registro, e a família pode ter o benefício afetado.'),
+          cartao('🔎', 'var(--azul-claro)', 'O que a página faz',
+            'Lê os arquivos dos dois sistemas e compara cada estudante. Também junta irmãos e mostra quem está com frequência abaixo do limite.'),
+          cartao('✅', 'var(--g-ok)', 'O que você recebe',
+            'Uma lista de trabalho em ordem de prioridade: o que fazer, em qual sistema e por quê. Você marca o andamento, e a página lembra.'))),
+
+      h('section', { 'aria-labelledby': 'h-passos' },
+        h('h3', { id: 'h-passos', text: 'Como usar, em 4 passos' }),
+        h('ol', { class: 'trilha-passos' },
+          passo('Baixe os arquivos', 'Do SIGEDUC e do Sistema Presença. A tela Arquivos mostra onde fica cada um, com desenhos das telas.'),
+          passo('Solte na página', 'Arraste todos de uma vez. A página descobre sozinha qual arquivo é qual.'),
+          passo('Veja o que fazer', 'A tela Cadastro lista o que acertar, grupo por grupo. A tela Frequência mostra quem está abaixo do limite.'),
+          passo('Anote o andamento', 'Escolha o status e a data de cada linha. Fica guardado neste computador, para você continuar depois.'))),
+
+      h('section', { class: 'cart', 'aria-labelledby': 'h-seguro' },
+        h('h3', { id: 'h-seguro', text: '🔒 Seus dados ficam com você' }),
+        h('ul', { class: 'seguro' },
+          seguro('📵', 'Nada vai para a internet.', 'Os arquivos são lidos aqui, no navegador. A página bloqueia qualquer envio de dados.'),
+          seguro('🧹', 'Os arquivos não ficam guardados.', 'Quando você fecha a página, eles somem da memória.'),
+          seguro('💾', 'Só o que você digita fica guardado.', 'Status, datas e anotações ficam neste navegador, neste computador.'),
+          seguro('🙈', 'O CPF do responsável nunca aparece.', 'A página usa o CPF só para juntar irmãos e não o mostra nem o guarda.')),
+        h('p', { class: 'pequeno', style: 'margin:10px 0 0' },
+          h('button', { type: 'button', class: 'linkbt', onclick: function () { irPara('privacidade'); } }, 'Saiba mais sobre a privacidade'))),
+
+      h('div', { class: 'aviso interno' },
+        h('b', { text: '🎒 Feita para os anos iniciais. ' }),
+        'A página foi preparada para turmas do 1º ao 5º ano do Ensino Fundamental. Os códigos de turma e as regras de frequência seguem essa faixa. ' +
+        'Com turmas de outras etapas, confira os resultados com mais cuidado.'),
+
+      h('details', { class: 'secao' },
+        h('summary', null, h('span', { 'aria-hidden': 'true', text: '📖' }), 'Palavras que aparecem aqui'),
+        h('div', { class: 'corpo' },
+          h('dl', { class: 'glossario' },
+            termo('SIGEDUC', 'O sistema de gestão escolar da rede. Nele ficam a matrícula, o NIS e a marcação "Participa do Bolsa Família".'),
+            termo('Sistema Presença', 'O sistema do governo federal em que a escola registra a frequência de quem recebe o Bolsa Família.'),
+            termo('NIS', 'O Número de Identificação Social, com 11 dígitos. É o que liga o estudante ao benefício.'),
+            termo('INEP', 'O código da escola no censo escolar. O Sistema Presença usa esse código para saber de qual escola é o estudante.'),
+            termo('Período', 'Os 2 meses em que a frequência é apurada, por exemplo agosto e setembro.'),
+            termo('Limite', 'A frequência mínima que o estudante precisa ter no mês: 75% ou 85%, conforme o público dele.'),
+            termo('Lote', 'A frequência do SIGEDUC já organizada para lançar no Sistema Presença.')))),
+
+      h('div', { class: 'cart fim-inicio' },
+        h('div', null, h('b', { text: 'Tudo pronto? ' }), 'Comece pelo passo 1: a tela Arquivos mostra o que baixar.'),
+        principal('bt-comecar-fim')),
+      assinatura());
+  }
+
   // ---------------- 6.1 Arquivos ----------------
   function telaArquivos() {
     const input = h('input', { type: 'file', id: 'escolher', multiple: true, accept: '.csv,.xlsx,.xls,.ods,.zip',
       onchange: function (e) { receberArquivos(e.target.files); e.target.value = ''; } });
-    const zona = h('label', { class: 'soltar', for: 'escolher', id: 'zona' },
+    const zona = h('label', { class: 'soltar' + (estado.lendo ? ' lendo' : ''), for: 'escolher', id: 'zona', 'aria-busy': estado.lendo ? 'true' : null },
       input,
-      h('span', { 'aria-hidden': 'true', style: 'font-size:28px', text: '📂' }),
-      h('span', { class: 'grande', text: estado.lendo ? 'Lendo os arquivos…' : 'Solte aqui os arquivos, ou clique para escolher' }),
-      h('span', { class: 'suave pequeno', text: 'Pode escolher todos de uma vez (.csv, .xlsx ou o .zip do Presença). A página descobre qual é qual.' }));
+      estado.lendo ? h('span', { class: 'girando', 'aria-hidden': 'true' }) : h('span', { class: 'icone-zona', 'aria-hidden': 'true', text: '📂' }),
+      h('span', { class: 'grande', text: estado.lendo ? 'Lendo os arquivos…' : 'Solte os arquivos aqui ou clique para escolher' }),
+      h('span', { class: 'suave pequeno', text: estado.lendo ? 'Leva alguns segundos. Os arquivos não saem deste computador.'
+        : 'Pode escolher todos de uma vez: .csv, .xlsx ou o .zip do Presença. A página descobre qual é qual.' }));
 
     const bases = estadoDasBases();
     const lista = h('ul', { class: 'lista-conf' }, bases.map(function (b) {
       const obrig = b.papel.indexOf('obrigat') === 0;
-      const marca = b.arq ? h('span', { class: 'marca-conf ok', 'aria-hidden': 'true', text: '✓' })
+      // A marca de um arquivo que acabou de chegar dá um pulo (só na 1ª vez).
+      const novo = b.arq && !marcasVistas[b.arq.nome];
+      if (b.arq) marcasVistas[b.arq.nome] = true;
+      const marca = b.arq ? h('span', { class: 'marca-conf ok' + (novo ? ' novo' : ''), 'aria-hidden': 'true', text: '✓' })
                           : h('span', { class: 'marca-conf ' + (obrig ? 'obrig' : 'falta'), 'aria-hidden': 'true', text: obrig ? '!' : '–' });
       return h('li', null, marca,
         h('div', null,
@@ -7382,19 +7634,23 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     let estadoConf;
     if (estado.erro) estadoConf = h('div', { class: 'aviso grave', role: 'alert' }, h('b', { text: 'A conferência não foi feita. ' }), estado.erro);
     else if (r) {
-      estadoConf = h('div', { class: 'aviso bom' },
-        h('b', { text: 'Conferência pronta. ' }),
-        plural(r.resumo.aFazer, 'cadastro', 'cadastros') + ' a fazer · ' + plural(r.resumo.acompanhar, 'estudante', 'estudantes') + ' a acompanhar · ' + n(r.resumo.emOrdem) + ' em ordem. ',
+      // A conferência acabou de ficar pronta: o aviso entra com um pulo leve (uma vez).
+      const festa = !conferenciaVista;
+      conferenciaVista = true;
+      estadoConf = h('div', { class: 'aviso bom' + (festa ? ' festa' : '') },
+        h('b', { text: '✓ Conferência pronta. ' }),
+        plural(r.resumo.aFazer, 'cadastro', 'cadastros') + ' a fazer · ' + plural(r.resumo.acompanhar, 'estudante', 'estudantes') + ' a acompanhar · ' + n(r.resumo.emOrdem) + ' em ordem.',
         h('div', { class: 'botoes', style: 'margin-top:8px' },
-          h('button', { type: 'button', class: 'bt', onclick: function () { irPara('cadastro'); } }, 'Ir para o Cadastro →'),
+          h('button', { type: 'button', class: 'bt', onclick: function () { irPara('cadastro'); } }, 'Ir para o Cadastro', h('span', { class: 'seta-vai', 'aria-hidden': 'true', text: '→' })),
           h('button', { type: 'button', class: 'bt sec', onclick: function () { irPara('visao'); } }, 'Ver a visão geral')));
     } else if (temBase() && !temPresenca()) {
       estadoConf = h('div', { class: 'aviso externo' }, h('b', { text: 'Falta o relatório do Sistema Presença. ' }),
-        'Com só a base já dá para ver as Famílias. ',
+        'Só com a base, já dá para ver a tela Famílias. ',
         h('button', { type: 'button', class: 'linkbt', onclick: function () { irPara('familias'); } }, 'Abrir Famílias'));
     } else if (!temBase() && temPresenca()) {
-      estadoConf = h('div', { class: 'aviso externo' }, h('b', { text: 'Falta a base do SIGEDUC. ' }), 'Sem ela não há com o que comparar.');
+      estadoConf = h('div', { class: 'aviso externo' }, h('b', { text: 'Falta a base do SIGEDUC. ' }), 'Sem ela, não há com o que comparar.');
     }
+    if (!r) conferenciaVista = false;
 
     const recusados = estado.recusados.length ? h('div', { class: 'aviso grave', role: 'alert' },
       h('b', { text: plural(estado.recusados.length, 'arquivo recusado', 'arquivos recusados') }),
@@ -7408,12 +7664,12 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const exemplo = !!globalThis.BF_EXEMPLO;
     return h('section', { class: 'tela pilha', 'aria-labelledby': 'h-arq' },
       h('h2', { tabindex: '-1', id: 'h-arq', text: 'Arquivos' }),
-      h('p', { class: 'sub', text: 'Os arquivos são lidos aqui, neste computador. Nada é enviado para a internet, e nada dos arquivos fica guardado depois que você fecha a página.' }),
+      h('p', { class: 'sub', text: 'Os arquivos são lidos aqui, neste computador. Nada vai para a internet, e os arquivos somem da memória quando você fecha a página.' }),
       zona,
       recusados, estadoConf, avisosLeitura,
       h('div', { class: 'cart' },
         h('h3', { text: 'O que chegou e o que falta' }),
-        h('p', { class: 'suave pequeno', style: 'margin:0 0 4px', text: 'Para conferir o cadastro bastam os 2 primeiros. Os outros servem para o lote e para a confiança.' }),
+        h('p', { class: 'suave pequeno', style: 'margin:0 0 4px', text: 'Para conferir o cadastro, bastam os 2 primeiros. Os outros 4 montam o lote do Presença e deixam a conferência mais segura.' }),
         h('div', { class: 'mapa-sis' },
           h('span', null, seloSistema('sigeduc'), ' base, frequência mensal (2 meses), justificativas e transferidos'),
           h('span', null, seloSistema('presenca'), ' relatório de frequência'),
@@ -7433,6 +7689,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     anunciar('Arquivo tirado.');
   }
   function tirarTudo() {
+    marcasVistas = {};
     estado.brutos = []; estado.leitura = null; estado.arquivos = []; estado.avisosLeitura = []; estado.recusados = [];
     processar();
   }
@@ -7446,7 +7703,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       { k: 'aFazer', rot: 'a fazer', d: 'cadastros para acertar', cor: 'var(--azul)', ir: 'cadastro' },
       { k: 'proximoCiclo', rot: 'próximo ciclo', d: 'nada a fazer agora', cor: 'var(--g-sem)', ir: 'cadastro' },
       { k: 'acompanhar', rot: 'acompanhar', d: 'frequência e irmão no relatório', cor: 'var(--suave)', ir: 'frequencia' },
-      { k: 'emOrdem', rot: 'em ordem', d: 'batem nas duas bases', cor: 'var(--g-ok)', ir: 'frequencia' }
+      { k: 'emOrdem', rot: 'em ordem', d: 'iguais nas duas bases', cor: 'var(--g-ok)', ir: 'frequencia' }
     ];
     const placar = h('div', { class: 'placar', role: 'list' },
       partes.map(function (p, i) {
@@ -7457,7 +7714,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
             onclick: function () { irPara(p.ir); } }, 'Ver →') : null);
       }),
       h('div', { class: 'placa total', role: 'listitem' }, h('div', { class: 'v', text: n(res.total) }), h('div', { class: 'r', text: '= total' }),
-        h('div', { class: 'd', text: 'linhas do relatório e quem só está no SIGEDUC' })));
+        h('div', { class: 'd', text: 'quem está no relatório mais quem está só no SIGEDUC' })));
     const tot = Math.max(res.total, 1);
     const barra = h('div', { class: 'barra-part', 'aria-hidden': 'true' }, partes.map(function (p) {
       return res[p.k] ? h('i', { style: 'flex:' + res[p.k] / tot + ' 1 0;background:' + p.cor, title: p.rot + ': ' + res[p.k] }) : null;
@@ -7490,8 +7747,8 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       h('div', { class: 'suave pequeno' },
         per.inicio ? 'De ' + C.formatarData(per.inicio) + ' a ' + C.formatarData(per.fim) + '. ' : '',
         per.emissao ? 'Relatório emitido em ' + C.formatarData(per.emissao) + '.' : ''),
-      r.emAndamento ? h('div', { class: 'aviso espera', style: 'margin-top:8px' }, 'O período ainda está em andamento. Frequência em branco é o esperado: quem está assim fica em ordem.') : null,
-      calendario || h('p', { class: 'suave pequeno', text: 'O calendário embutido não tem este período. Confira as datas no calendário do Bolsa Família, no Sistema Presença.' }));
+      r.emAndamento ? h('div', { class: 'aviso espera', style: 'margin-top:8px' }, 'O período ainda não terminou. Por isso, frequência em branco é normal, e o estudante conta como em ordem.') : null,
+      calendario || h('p', { class: 'suave pequeno', text: 'O calendário desta página não tem este período. Confira as datas no calendário do Bolsa Família, no Sistema Presença.' }));
 
     const avisos = (r.avisos || []).length ? h('div', { class: 'aviso externo' }, h('b', { text: 'Avisos do arquivo' }),
       h('ul', null, r.avisos.map(function (a) { return h('li', { text: a }); }))) : null;
@@ -7508,7 +7765,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       h('div', null, placar, barra),
       h('div', { class: 'grade2' }, cartPeriodo, h('div', { class: 'pilha' }, avisos, conf)),
       h('div', { class: 'grade2' },
-        cartaoGrafico('Frequência por faixa', 'Meses apurados de todos do relatório. O limite é o do público de cada um (75% ou 85%).', graficoFaixas, r.graficos.faixas),
+        cartaoGrafico('Frequência por faixa', 'Cada mês de cada estudante do relatório conta uma vez. O limite depende do público do estudante: 75% ou 85%.', graficoFaixas, r.graficos.faixas),
         cartaoGrafico('Beneficiários por turma', 'Quantos estão no relatório e quantos ficaram abaixo do limite em algum mês.', graficoTurmas, r.graficos.porTurma)));
   }
 
@@ -7520,7 +7777,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const filtrar = function (it) {
       if (estado.f.soAbertas && statusFeito(digitado(it).status)) return false;
       if (!busca) return true;
-      return semAc(it.nome).indexOf(busca) >= 0 || String(it.nis).indexOf(busca) >= 0 || String(it.matricula).indexOf(busca) >= 0;
+      return semAc(it.nome).indexOf(busca) >= 0 || bateNumero(it.nis, busca) || bateNumero(it.matricula, busca);
     };
     const grupos = (r.grupos || []).map(function (g) {
       const vis = g.itens.filter(filtrar);
@@ -7529,7 +7786,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     });
     const nada = !(r.grupos || []).length;
     return h('section', { class: 'tela' },
-      cabecalho('Cadastro', 'O trabalho: quem está numa base tem de estar na outra. Os grupos vêm na ordem em que compensa trabalhar.'),
+      cabecalho('Cadastro', 'Quem está numa base precisa estar na outra. Os grupos estão na ordem em que vale a pena trabalhar: comece pelo primeiro.'),
       blocoProgresso(),
       h('div', { class: 'ferramentas' },
         h('div', { class: 'busca' }, h('label', { class: 'rot', for: 'cad-busca', text: 'Procurar' }),
@@ -7539,7 +7796,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
           h('input', { type: 'checkbox', checked: estado.f.soAbertas, onchange: function (e) { estado.f.soAbertas = e.target.checked; render(); } }),
           'Esconder as resolvidas'),
         h('span', { class: 'guardado', 'data-guardado': '', 'aria-live': 'polite' })),
-      nada ? h('div', { class: 'aviso bom' }, h('b', { text: 'Nada pendente neste ciclo. ' }), 'As duas bases estão alinhadas.') : null,
+      nada ? h('div', { class: 'aviso bom' }, h('b', { text: 'Nada pendente neste período. ' }), 'As duas bases dizem a mesma coisa.') : null,
       grupos,
       blocoSaidosMarcadosSim(r),
       (r.irmaoNoRelatorio || []).length ? h('p', { class: 'suave pequeno', style: 'margin-top:18px' },
@@ -7559,18 +7816,18 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
         h('span', { class: 'pilula n-espera', text: n(lista.length) }),
         h('span', { class: 'suave pequeno', style: 'font-weight:400', text: 'só leitura, não é pendência' })),
       h('div', { class: 'corpo' },
-        h('p', { class: 'pequeno', style: 'margin-top:0', text: 'A matrícula não está mais ativa, e o estudante não está no relatório do Sistema Presença. As duas bases concordam: ele não é desta escola. A marcação "Sim" do SIGEDUC não muda nada aqui.' }),
+        h('p', { class: 'pequeno', style: 'margin-top:0', text: 'A matrícula não está mais ativa, e o estudante não está no relatório do Sistema Presença. As duas bases concordam: ele não é desta escola. A marcação "Sim" no SIGEDUC não muda nada nesta conferência.' }),
         h('table', { class: 'dados' },
           h('thead', null, h('tr', null, h('th', { text: 'Estudante' }), h('th', { text: 'Turma' }), h('th', { text: 'Situação da matrícula' }), h('th', { text: 'NIS' }))),
           h('tbody', null, lista.map(function (x) {
-            return h('tr', null, h('td', { text: x.nome }), h('td', { text: x.turma }), h('td', { text: x.situacao }), h('td', null, h('code', { text: x.nis || '—' })));
+            return h('tr', null, h('td', { text: x.nome }), h('td', { text: x.turma }), h('td', { text: x.situacao }), h('td', null, h('code', { text: x.nis ? nisLegivel(x.nis) : '—' })));
           })))));
   }
 
   function blocoProgresso() {
     const p = progresso();
     const tot = Math.max(p.total, 1);
-    const texto = p.total ? (p.feito === p.total ? 'Tudo resolvido neste ciclo.'
+    const texto = p.total ? (p.feito === p.total ? 'Tudo resolvido neste período.'
       : plural(p.feito, 'resolvida', 'resolvidas') + ' · ' + plural(p.andando, 'em andamento', 'em andamento') + ' · ' + n(p.aFazer) + ' a fazer (de ' + n(p.total) + ')')
       : 'Nenhuma pendência com prazo.';
     return h('div', { class: 'cart progresso', id: 'progresso' },
@@ -7607,7 +7864,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
 
     const campos = [];
     campos.push(h('div', { class: 'c-nis' }, h('span', { class: 'rot', text: 'NIS' }),
-      h('div', { class: 'nis-caixa' }, it.nis ? h('code', { class: 'nis', text: it.nis }) : h('span', { class: 'suave', text: 'sem NIS' }),
+      h('div', { class: 'nis-caixa' }, it.nis ? h('code', { class: 'nis', text: nisLegivel(it.nis) }) : h('span', { class: 'suave', text: 'sem NIS' }),
         it.nis ? h('button', { type: 'button', class: 'bt sec mini', 'aria-label': 'Copiar o NIS de ' + it.nome,
           onclick: function (e) { copiar(it.nis, e.currentTarget, 'NIS copiado.'); } }, 'Copiar') : null)));
     if (it.statusOpcoes) {
@@ -7663,6 +7920,8 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     if (v === null) {
       inp.setAttribute('aria-invalid', 'true');
       erro.textContent = 'Data inválida. Use dd/mm/aaaa.';
+      // O campo balança: o erro se vê na hora, sem ler.
+      inp.classList.remove('treme'); void inp.offsetWidth; inp.classList.add('treme');
       return;
     }
     inp.removeAttribute('aria-invalid'); erro.textContent = '';
@@ -7682,7 +7941,15 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       if (esp) { el.hidden = false; el.className = 'espera n-' + esp.nivel; el.textContent = esp.texto; }
       else { el.hidden = true; }
     }
-    const pr = $('progresso'); if (pr) pr.replaceWith(blocoProgresso());
+    // A barra muda no lugar: a largura desliza (entra e sai devagar), em vez de pular.
+    const pr = $('progresso'), novo = blocoProgresso();
+    if (pr && pr.querySelector('.barra')) {
+      const velha = pr.querySelector('.barra'), nova = novo.querySelector('.barra');
+      ['aria-valuemax', 'aria-valuenow', 'aria-valuetext'].forEach(function (a) { velha.setAttribute(a, nova.getAttribute(a)); });
+      velha.children[0].style.width = nova.children[0].style.width;
+      velha.children[1].style.width = nova.children[1].style.width;
+      pr.querySelector('.num').textContent = novo.querySelector('.num').textContent;
+    } else if (pr) pr.replaceWith(novo);
     renderTrilho();
   }
 
@@ -7700,7 +7967,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const busca = semAc(estado.f.freqBusca);
     const lista = todos.filter(function (it) {
       if (estado.f.freqBol && it.bolinha !== estado.f.freqBol) return false;
-      return !busca || semAc(it.nome).indexOf(busca) >= 0 || String(it.nis).indexOf(busca) >= 0;
+      return !busca || semAc(it.nome).indexOf(busca) >= 0 || bateNumero(it.nis, busca);
     });
     const chipsBol = h('div', { class: 'chips', role: 'group', 'aria-label': 'Mostrar só' },
       h('button', { type: 'button', class: 'chip', 'aria-pressed': String(!estado.f.freqBol), onclick: function () { estado.f.freqBol = ''; render(); } }, 'Todos (' + todos.length + ')'),
@@ -7713,14 +7980,14 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const irmaos = r.irmaoNoRelatorio || [];
     const ordem = r.emOrdem || [];
     const bOrdem = semAc(estado.f.ordemBusca);
-    const ordemVis = ordem.filter(function (it) { return !bOrdem || semAc(it.nome).indexOf(bOrdem) >= 0 || String(it.nis).indexOf(bOrdem) >= 0; });
+    const ordemVis = ordem.filter(function (it) { return !bOrdem || semAc(it.nome).indexOf(bOrdem) >= 0 || bateNumero(it.nis, bOrdem); });
     const LIM_ORDEM = 300;
 
     return h('section', { class: 'tela pilha' },
-      cabecalho('Frequência', 'Só leitura. O motivo de uma frequência baixa se registra no Sistema Presença, e só lá.'),
+      cabecalho('Frequência', 'Esta tela só mostra. O motivo da frequência baixa é registrado no Sistema Presença, e só lá.'),
       h('div', { class: 'aviso espera pequeno' },
         '🔴 abaixo do limite nos dois meses · 🟠 abaixo em um mês · ⚪ sem registro ou público não identificado · 🟡 acima do limite, mas abaixo de 85%. ',
-        'Motivo em branco quer dizer que o arquivo não trouxe motivo, e não que a escola não registrou.'),
+        'Motivo em branco significa que o arquivo não trouxe o motivo. Não significa que a escola deixou de registrar.'),
       h('div', { class: 'ferramentas' },
         h('div', { class: 'busca' }, h('label', { class: 'rot', for: 'freq-busca', text: 'Procurar' }),
           h('input', { type: 'search', id: 'freq-busca', placeholder: 'nome ou NIS', value: estado.f.freqBusca,
@@ -7732,15 +7999,15 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       h('details', { class: 'secao', id: 'sec-irmao' },
         h('summary', null, h('span', { 'aria-hidden': 'true', text: '👪' }), 'Irmão no relatório',
           h('span', { class: 'pilula n-externo', text: n(irmaos.length) }),
-          h('span', { class: 'suave pequeno', style: 'font-weight:400', text: 'consulta feita uma vez' })),
+          h('span', { class: 'suave pequeno', style: 'font-weight:400', text: 'basta consultar uma vez' })),
         h('div', { class: 'corpo' },
-          h('p', { class: 'pequeno', style: 'margin-top:0', text: 'O SIGEDUC diz "Não participa", e um irmão nesta escola está no relatório. O Bolsa Família é da família. Busque o NIS no Sistema Presença. Se constar em outra escola, marque Sim no SIGEDUC e peça a transferência. Se não constar, escolha "Não recebe — cadastro certo": a linha sai na conferência seguinte.' }),
+          h('p', { class: 'pequeno', style: 'margin-top:0', text: 'O SIGEDUC diz "Não participa", mas um irmão do estudante, nesta escola, está no relatório. Como o Bolsa Família é da família, busque o NIS do estudante no Sistema Presença. Se ele constar em outra escola, marque Sim no SIGEDUC e peça a transferência. Se não constar, escolha "Não recebe — cadastro certo": a linha sai na próxima conferência.' }),
           h('span', { class: 'guardado', 'data-guardado': '', 'aria-live': 'polite' }),
           irmaos.length ? h('div', { class: 'itens', style: 'border:1px solid var(--linha);border-radius:10px' }, irmaos.map(function (it) { return linhaItem(it, 'externo'); }))
             : h('p', { class: 'suave', text: 'Ninguém nesta situação.' }))),
       h('details', { class: 'secao', id: 'sec-ordem' },
         h('summary', null, h('span', { 'aria-hidden': 'true', text: '✅' }), 'Em ordem', h('span', { class: 'pilula n-bom', text: n(ordem.length) }),
-          h('span', { class: 'suave pequeno', style: 'font-weight:400', text: 'batem nas duas bases, sem reparo' })),
+          h('span', { class: 'suave pequeno', style: 'font-weight:400', text: 'iguais nas duas bases, nada a acertar' })),
         h('div', { class: 'corpo' },
           h('div', { class: 'busca', style: 'max-width:360px;margin-bottom:8px' }, h('label', { class: 'rot', for: 'ordem-busca', text: 'Procurar' }),
             h('input', { type: 'search', id: 'ordem-busca', value: estado.f.ordemBusca,
@@ -7748,7 +8015,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
           h('table', { class: 'dados' },
             h('thead', null, h('tr', null, h('th', { text: 'Estudante' }), h('th', { text: 'Turma' }), h('th', { text: 'NIS' }))),
             h('tbody', null, ordemVis.slice(0, LIM_ORDEM).map(function (it) {
-              return h('tr', null, h('td', { text: it.nome }), h('td', { text: it.turma }), h('td', null, h('code', { text: it.nis || '—' })));
+              return h('tr', null, h('td', { text: it.nome }), h('td', { text: it.turma }), h('td', null, h('code', { text: it.nis ? nisLegivel(it.nis) : '—' })));
             }))),
           ordemVis.length > LIM_ORDEM ? h('p', { class: 'suave pequeno', text: 'Mostrando ' + LIM_ORDEM + ' de ' + ordemVis.length + '. Use a busca.' }) : null)));
   }
@@ -7787,7 +8054,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const alunos = (juntarDados().base || {}).alunos || [];
     const ind = F.indicadores || {};
     const b = semAc(estado.f.famBusca);
-    const achados = b.length >= 2 ? alunos.filter(function (a) { return semAc(a.nome).indexOf(b) >= 0 || String(a.matricula).indexOf(b) >= 0; }).slice(0, 8) : [];
+    const achados = b.length >= 2 ? alunos.filter(function (a) { return semAc(a.nome).indexOf(b) >= 0 || bateNumero(a.matricula, b); }).slice(0, 8) : [];
 
     const busca = h('div', { class: 'cart busca-fam' },
       h('label', { class: 'rot', for: 'fam-busca', text: 'Procurar um estudante' }),
@@ -7813,7 +8080,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
         .map(function (x) { return h('div', { class: 'placa' }, h('div', { class: 'v', text: n(x[1]) }), h('div', { class: 'd', text: x[0] })); }));
 
     return h('section', { class: 'tela pilha' },
-      cabecalho('Famílias', 'IRMÃOS têm pai ou mãe em comum. REDE FAMILIAR liga por responsável ou telefone, sem a mesma filiação: em geral são primos.'),
+      cabecalho('Famílias', 'IRMÃOS têm pai ou mãe em comum. REDE FAMILIAR liga estudantes pelo responsável ou pelo telefone, sem a mesma filiação; em geral, são primos.'),
       busca,
       sel ? cartaoFamilia(sel) : null,
       indic,
@@ -7877,7 +8144,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const g = gid ? F.grupos.find(function (x) { return x.id === gid; }) : null;
     const rede = rid ? (F.redes || []).find(function (x) { return x.id === rid; }) : null;
     const corpo = [];
-    if (!g && !rede) corpo.push(h('p', { text: 'Não achei irmãos nem rede familiar para este estudante na base.' }));
+    if (!g && !rede) corpo.push(h('p', { text: 'A base não mostra irmãos nem rede familiar para este estudante.' }));
     if (g) {
       corpo.push(h('div', { class: 'cart', style: 'background:var(--papel-2)' },
         h('div', { class: 'nucleo-cab botoes' }, h('b', { text: 'Núcleo ' + g.id }),
@@ -7947,7 +8214,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const faltam = bases.filter(function (b) { return ['mes1', 'mes2', 'justificativas'].indexOf(b.id) >= 0 && !b.arq; });
     const lote = r && r.lote;
     const relato = h('div', { class: 'cart meu' },
-      h('label', { class: 'rot', for: 'relato', text: 'Relato do 20a (até 100 letras)' }),
+      h('label', { class: 'rot', for: 'relato', text: 'Relato do motivo 20a (até 100 caracteres)' }),
       h('textarea', { id: 'relato', rows: '2', maxlength: String(RELATO_MAX), value: estado.relato20a, 'aria-describedby': 'relato-cont relato-dica',
         oninput: function (e) {
           estado.relato20a = e.target.value;
@@ -7955,7 +8222,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
           gravarRelato();
         } }),
       h('div', { class: 'botoes', style: 'justify-content:space-between' },
-        h('span', { id: 'relato-dica', class: 'suave pequeno', text: 'É o texto de "Descreva o detalhamento da questão específica". Vai no lote, para os 2 computadores.' }),
+        h('span', { id: 'relato-dica', class: 'suave pequeno', text: 'É o texto do campo "Descreva o detalhamento da questão específica", no Sistema Presença. Ele vai junto no lote.' }),
         h('span', { id: 'relato-cont', class: 'contador', text: estado.relato20a.length + '/' + RELATO_MAX })),
       h('div', { class: 'botoes' },
         h('button', { type: 'button', class: 'bt sec mini', onclick: function () { estado.relato20a = RELATO_PADRAO; gravarRelato(); render(); } }, 'Voltar ao padrão'),
@@ -7965,7 +8232,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     if (!r) corpo = semDados('O lote precisa da base do SIGEDUC e do relatório do Sistema Presença do mesmo período.');
     else if (!lote) {
       corpo = h('div', { class: 'cart' }, h('h3', { text: 'Faltam arquivos para o lote' }),
-        h('ul', null, faltam.map(function (b) { return h('li', null, h('b', { text: b.titulo + (b.mesNome ? ' (' + b.mesNome.toLowerCase() + ')' : '') }), ': ', b.onde); })),
+        h('ul', null, faltam.map(function (b) { return h('li', null, h('b', { text: b.titulo + (b.mesNome ? ' (' + b.mesNome.toLowerCase() + ')' : '') }), ': ', b.para); })),
         h('button', { type: 'button', class: 'bt', onclick: function () { irPara('arquivos'); } }, 'Ir para Arquivos'));
     } else if (!lote.pronto) {
       corpo = h('div', { class: 'aviso externo' }, h('b', { text: 'O lote ainda não está pronto. ' }), lote.falta || 'Faltam arquivos.');
@@ -8243,11 +8510,11 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const sec = function (titulo, aberto) { return h('details', { open: aberto }, h('summary', { text: titulo }), [].slice.call(arguments, 2)); };
     const p = function (t) { return h('p', { text: t }); };
     return h('section', { class: 'tela pilha' },
-      cabecalho('Como funciona', 'O mesmo método da aba BOLSA FAMÍLIA, em poucas linhas.'),
+      cabecalho('Como funciona', 'O que a página faz e como ler cada tela.'),
       h('div', { class: 'cart ajuda' },
         sec('Para que serve', true,
-          p('Para conciliar o cadastro entre o SIGEDUC e o Sistema Presença. Quem está numa base tem de estar na outra.'),
-          p('A frequência é só leitura. O motivo de uma frequência baixa se registra no próprio Sistema Presença.')),
+          p('Para comparar o cadastro do Bolsa Família no SIGEDUC e no Sistema Presença. Quem está numa base precisa estar na outra.'),
+          p('A página só mostra a frequência. O motivo da frequência baixa é registrado no próprio Sistema Presença.')),
         sec('Em 4 passos', true,
           h('ol', { class: 'passos' },
             h('li', null, h('b', { text: 'Arquivos: ' }), 'solte todos de uma vez. A página diz o que chegou e o que falta.'),
@@ -8256,18 +8523,18 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
             h('li', null, h('b', { text: 'Lote: ' }), 'confira a prévia. O lançamento com o assistente é um módulo experimental: ele só liga depois de 3 telas de confirmação, e o uso deve ser acompanhado.'))),
         sec('Duas fontes, dois níveis de confiança', false,
           p('O relatório do Sistema Presença vem do governo federal e lista só quem com certeza recebe. É a referência.'),
-          p('O SIGEDUC é preenchido à mão na matrícula, então erra mais: nome, NIS e a marcação "Participa do Bolsa Família".')),
+          p('O SIGEDUC é preenchido à mão, na matrícula. Por isso, erra mais no nome, no NIS e na marcação "Participa do Bolsa Família".')),
         sec('Onde se resolve cada coisa', false,
           h('table', { class: 'dados' },
             h('thead', null, h('tr', null, h('th', { text: 'Grupo' }), h('th', { text: 'Onde' }), h('th', { text: 'O que é' }))),
             h('tbody', null, [
               ['🛑 IDENTIDADE EM DÚVIDA', 'SIGEDUC e Sistema Presença', 'NIS diferente, ou matrícula que não está como matriculada. Confira antes de marcar.'],
-              ['🚪 SAÍRAM DAQUI', 'Sistema Presença', 'No relatório como nossos, e fora do SIGEDUC. Peça a transferência.'],
-              ['🚌 CHEGARAM AQUI', 'Sistema Presença', 'No SIGEDUC e fora do relatório. Busque pelo NIS e mude o INEP.'],
+              ['🚪 SAÍRAM DAQUI', 'Sistema Presença', 'Estão no relatório como da escola, mas não estão no SIGEDUC. Peça a transferência.'],
+              ['🚌 CHEGARAM AQUI', 'Sistema Presença', 'Estão no SIGEDUC, mas fora do relatório. Busque pelo NIS e mude o INEP para o da sua escola.'],
               ['↩️ COBRAR DA ORIGEM', 'Escola de origem', 'O cadastro está certo; a frequência daqueles meses é da escola anterior.'],
-              ['✏️ ACERTAR NO SIGEDUC', 'SIGEDUC', 'Marcar Sim, informar participação, cadastrar NIS ou desmarcar. Sai hoje.'],
+              ['✏️ ACERTAR NO SIGEDUC', 'SIGEDUC', 'Marcar Sim, informar participação, cadastrar NIS ou desmarcar. Dá para resolver no mesmo dia.'],
               ['⏳ PRÓXIMO CICLO', '—', 'Chegaram depois do período. Nada a fazer agora.'],
-              ['👪 IRMÃO NO RELATÓRIO', 'Sistema Presença', 'Marcado "Não", com irmão no relatório. Consulta feita uma vez.']
+              ['👪 IRMÃO NO RELATÓRIO', 'Sistema Presença', 'Marcado "Não", com irmão no relatório. Basta consultar uma vez.']
             ].map(function (l) { return h('tr', null, l.map(function (c) { return h('td', { text: c }); })); })))),
         sec('As cores', false,
           h('p', null, h('span', { class: 'pilula n-grave', text: 'vermelho' }), ' pare e confira · ',
@@ -8275,7 +8542,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
             h('span', { class: 'pilula n-interno', text: 'azul' }), ' nosso cadastro (SIGEDUC) · ',
             h('span', { class: 'pilula n-espera', text: 'cinza' }), ' espera · ',
             h('span', { class: 'pilula n-bom', text: 'verde' }), ' em ordem.'),
-          p('Azul e âmbar são lugares, não gravidades. O campo violeta claro é o que você digita.')),
+          p('Azul e âmbar dizem onde agir, e não a gravidade. O campo violeta-claro é o que você preenche.')),
         sec('As bolinhas de frequência', false,
           h('ul', null,
             h('li', { text: '🔴 abaixo do limite nos dois meses: risco real de suspensão.' }),
@@ -8288,10 +8555,10 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
           p('"Aguardando há" conta os dias desde a data. Com ' + DIAS_DE_ESPERA + ' dias ou mais, fica vermelho.'),
           p('Só os status que fecham a pendência contam como resolvidos, por exemplo "Concluída" e "Corrigido no SIGEDUC". "Erro no Sistema Presença — NIS errado lá" não fecha: apontar um erro não o corrige.')),
         sec('O que a página não sabe', false,
-          p('A página não guarda o registro de movimentação, o ano de chegada nem o calendário da sua rede. Onde a regra depende disso, ela usa as datas dos arquivos e os feriados nacionais, e diz, na Visão geral, que a confiança é menor.')),
+          p('A página não tem o histórico de movimentação do estudante, o ano em que ele chegou nem o calendário da sua rede. Quando a regra depende disso, ela usa as datas dos arquivos e os feriados nacionais e avisa, na Visão geral, que a conta é aproximada.')),
         sec('Teclado', false,
           h('ul', null,
-            h('li', null, h('kbd', { text: 'Alt' }), '+', h('kbd', { text: '1' }), ' a ', h('kbd', { text: '8' }), ': abre cada tela.'),
+            h('li', null, h('kbd', { text: 'Alt' }), '+', h('kbd', { text: '0' }), ': abre o Início. ', h('kbd', { text: 'Alt' }), '+', h('kbd', { text: '1' }), ' a ', h('kbd', { text: '8' }), ': abre cada tela.'),
             h('li', null, h('kbd', { text: '/' }), ': vai para a busca da tela.'),
             h('li', null, h('kbd', { text: 'Tab' }), ' anda pelos campos. O que você digita é guardado sozinho.'))),
         sec('Imprimir e CSV', false,
@@ -8311,7 +8578,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       h('div', { class: 'cart' },
         h('h3', { text: '🔒 O que acontece com os dados' }),
         h('ul', null,
-          h('li', null, h('b', { text: 'Os dados não vão para a internet. ' }), 'A página é baixada do endereço uma vez. Os arquivos que você solta são lidos aqui, no seu navegador: a página bloqueia qualquer envio (regra de segurança CSP).'),
+          h('li', null, h('b', { text: 'Os dados não vão para a internet. ' }), 'A página é carregada uma vez. Depois, os arquivos que você solta são lidos aqui, no seu navegador, e uma regra de segurança (CSP) bloqueia qualquer envio.'),
           h('li', null, h('b', { text: 'Os arquivos não ficam guardados. ' }), 'Eles são lidos na memória e somem quando você fecha a página.'),
           h('li', null, h('b', { text: 'Fica guardado só o que você digita: ' }), 'status, data e anotações de cada linha, o relato do 20a e o histórico de uso do módulo experimental. Fica neste navegador, neste computador.'),
           h('li', null, h('b', { text: 'O CPF do responsável nunca aparece ' }), 'e nunca é guardado.'),
@@ -8626,7 +8893,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       if (!sim) return;
       Guarda.limpar().then(function () {
         estado.acomp = {}; estado.relato20a = RELATO_PADRAO; estado.usoExperimental = [];
-        try { localStorage.removeItem('bf-tema'); } catch (e) { /* sem localStorage */ }
+        try { localStorage.removeItem('bf-tema'); localStorage.removeItem('bf-boas-vindas'); } catch (e) { /* sem localStorage */ }
         processar();
         anunciar('Tudo apagado.');
         if ($('priv-estado')) $('priv-estado').textContent = 'Tudo apagado.';
@@ -8654,7 +8921,8 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const feito = function () {
       const antes = botao.textContent;
       botao.textContent = '✓ Copiado';
-      setTimeout(function () { botao.textContent = antes; }, 1600);
+      botao.classList.remove('festa'); void botao.offsetWidth; botao.classList.add('festa');
+      setTimeout(function () { botao.textContent = antes; botao.classList.remove('festa'); }, 1600);
       anunciar(msg);
       const st = $('copiar-estado'); if (st && botao.id === 'bt-copiar-lote') st.textContent = msg;
     };
@@ -8754,6 +9022,7 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     $('bt-csv').addEventListener('click', exportarCSV);
     $('bt-imprimir').addEventListener('click', function () { window.print(); });
     $('bt-sair-demo').addEventListener('click', sairDemo);
+    $('ir-inicio').addEventListener('click', function (e) { e.preventDefault(); irPara('inicio'); });
     $('bt-tema').addEventListener('click', function () {
       let atual = 'auto'; try { atual = localStorage.getItem('bf-tema') || 'auto'; } catch (e) { /* sem localStorage */ }
       const prox = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
@@ -8776,10 +9045,10 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
       const z = $('zona'); if (z) z.classList.remove('sobre');
       if (e.dataTransfer && e.dataTransfer.files.length) receberArquivos(e.dataTransfer.files);
     });
-    // Teclado: Alt+número abre a tela; "/" vai para a busca.
+    // Teclado: Alt+número abre a tela (Alt+0, o Início); "/" vai para a busca.
     document.addEventListener('keydown', function (e) {
-      if (e.altKey && !e.ctrlKey && /^[1-8]$/.test(e.key)) {
-        const t = TELAS[+e.key - 1]; if (t) { e.preventDefault(); irPara(t.id); }
+      if (e.altKey && !e.ctrlKey && /^[0-8]$/.test(e.key)) {
+        const t = TELAS.find(function (x) { return x.num === +e.key; }); if (t) { e.preventDefault(); irPara(t.id); }
       }
       const alvo = e.target, digitando = /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName);
       if (e.key === '/' && !digitando) {
@@ -8797,6 +9066,8 @@ globalThis.BF_EXEMPLO = {"hoje":"20/10/2026","arquivos":[{"nome":"sigeduc-estuda
     const hash = location.hash.replace(/^#/, '');
     const pedidos = {}; hash.split('&').forEach(function (p) { const kv = p.split('='); pedidos[kv[0]] = kv[1] === undefined ? true : decodeURIComponent(kv[1]); });
     if (pedidos.tela && TELAS.some(function (t) { return t.id === pedidos.tela; })) estado.tela = pedidos.tela;
+    // Na 1ª visita, a página abre nas boas-vindas. Depois, direto em Arquivos.
+    else estado.tela = boasVindasVistas() ? 'arquivos' : 'inicio';
     // "#memoria": não abre o IndexedDB. Serve às capturas sem janela, em que o tempo é simulado.
     if (pedidos.tema && TEMAS.indexOf(pedidos.tema) >= 0) aplicarTema(pedidos.tema);
     if (pedidos.memoria) {
